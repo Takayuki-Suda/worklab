@@ -12,7 +12,7 @@ function solve(i,a,c=0,n=4){
  case 6:{const clean=v=>v.trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').replace(/[. ]+$/,'');if(!clean(y)||!clean(z)||!x||w<1)return ['入力を確認してください','日付・架空の案件名・文書の種類・1以上の版を入力します。'];return [[x.replaceAll('-',''),clean(y),clean(z),'v'+String(w).padStart(2,'0')].join('_'),'上の文字列を選択して使えます。実際のファイル名は変更されません。']}
  case 7:{let t=x*60-y-z-w;return t<0?[time(t)+'超過','重なっている予定がないか確認しましょう。']:['最大 '+Math.floor(t/30)+' 枠','残りは'+fmt(t)+'分。30分未満の端数は'+fmt(t%30)+'分です。']}
  case 8:{if(!y||!w||!m)return ['0で割ることはできません','使用期間、1時間の価値、使用回数は正の数にしてください。'];let v=x/y+z;return ['月 '+fmt(60*v/w)+' 分が目安','月あたり'+fmt(v)+'円。1回あたり約'+seconds(3600*v/w/m)+'の短縮に相当します。']}
- case 9:{let t=x-y-z-w-m;return [t>=l?'あと '+fmt(t-l)+' cm の余裕':fmt(l-t)+' cm 足りません','追加前の空き幅は '+fmt(t)+' cm。奥行きや高さも実際に測りましょう。']}
+ case 9:{const t=+(x-y-z-w-m).toFixed(8),r=+(t-l).toFixed(8),size=a=>Math.abs(a)<.01&&a!==0?'0.01 cm 未満':fmt(Math.abs(a))+' cm';return [r===0?'ぴったり（余裕 0 cm）':r>0?'あと '+size(r)+' の余裕':size(r)+' 足りません',(t<0?'追加前から '+size(t)+' 足りません。':'追加前の空き幅は '+size(t)+'。')+(r===0?'ケーブルや取っ手の出っ張りも確認しましょう。':'奥行きや高さも実際に測りましょう。')]}
  case 10:{if(!y)return ['行の高さを確認してください','0より大きな値を入力してください。'];let k=Math.floor(x/y+1e-9);return [k+' 行分のスペース',k>=z+2*w?'書いたあとの空きは '+(k-z-2*w)+' 行です。':(z+2*w-k)+' 行分が足りません。']}
  case 11:{let t=x+y+z+w;return m>t?['外す重さが合計を超えています','合計は'+fmt(t)+' gです。']:['残り '+fmt(t-m)+' g','もとの合計は '+fmt(t)+' g。'+fmt(m)+' gを外した場合です。']}
  }
