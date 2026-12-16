@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://takayuki-suda.github.io/worklab/sitemap.xml
