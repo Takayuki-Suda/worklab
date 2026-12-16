@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Two Excel Lists by ID | Free Invoice Reconciliation Quiz</title>
+<meta name="description" content="Both lists total $150. Which two invoices changed? Test yourself, see the answer and copy Excel formulas to compare amounts and catch missing or duplicate IDs.">
+<link rel="canonical" href="https://takayuki-suda.github.io/worklab/en/compare-excel-lists/">
+<link rel="icon" href="/worklab/mark.svg"><style>
+*{box-sizing:border-box}body{margin:0;color:#152946;background:#f7f6ef;font:17px/1.55 system-ui,sans-serif}main,header,footer{width:min(94%,860px);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 0;border-bottom:1px solid #ced4d4}header img{vertical-align:middle;margin-right:9px}a{color:#00665d;text-underline-offset:.2em}h1,h2{line-height:1.1;letter-spacing:-.035em}h1{font:700 clamp(36px,5.7vw,60px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:8px 0 14px}h2{font-size:26px;margin:0 0 13px}.eyebrow{font-size:13px;letter-spacing:.12em;color:#00675e;text-transform:uppercase;font-weight:780;margin:30px 0 0}.tables,.kits{display:grid;grid-template-columns:1fr 1fr;gap:clamp(9px,2vw,20px);margin:22px 0}table{width:100%;border-spacing:0;background:white;box-shadow:0 0 0 1px #d8ddda;border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}td,th{padding:7px clamp(7px,2vw,20px);text-align:right;border-bottom:1px solid #e7ece9}td:first-child,th:first-child{text-align:left}thead{color:white;background:#183456}tfoot{color:#005f56;background:#dff2e9}fieldset{padding:0;border:0;margin:0}legend{font-weight:700;margin-bottom:10px}label,button,.btn{display:inline-flex;align-items:center;padding:10px 16px;border:1px solid #9daba9;border-radius:9px;gap:7px;background:white;font:inherit;color:inherit;cursor:pointer;margin:0 4px 6px 0}label:has(:checked){background:#dff2e9;border-color:#08756c}input{accent-color:#00675e;width:18px;height:18px;margin:0}button,.btn{background:#00675e;color:white;text-decoration:none;border-color:#00675e;font-weight:700}button:hover,.btn:hover{background:#12473f}summary{cursor:pointer;font-weight:700;color:#00675e}details,section,article{background:white;border-radius:14px;padding:clamp(16px,3vw,26px);border:1px solid #d9deda;margin:20px 0}article{margin:0}article p{margin:10px 0 20px}code{font-size:15px;display:block;overflow-wrap:anywhere;padding:13px;background:#eef2f7;border-left:4px solid #4164a0}footer{font-size:14px;border-top:1px solid #ced4d4;margin-top:32px}#feedback:not(:empty){border-left:4px solid #cc5534;padding:10px 16px;background:white;font-weight:650}small{font-size:14px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #da743c;outline-offset:3px}@media(max-width:570px){.kits{grid-template-columns:1fr}table{font-size:15px}label{padding:9px}body{font-size:16px}header{font-size:14px}}
+</style></head><body>
+<header><strong><img src="/worklab/mark.svg" width="30" height="30" alt="">Work Lab · Takayuki Suda</strong><a href="/worklab/" lang="ja">日本語ホーム</a></header>
+<main><p class="eyebrow">Free exercise &nbsp; / &nbsp; Excel reconciliation</p>
+<h1>Both lists total $150.<br>Which invoices changed?</h1>
+<p>Match each invoice by ID. The rows are in a different order. All data is fictional.</p>
+<div class="tables">
+<table aria-label="List A"><thead><tr><th>ID</th><th>List A</th></tr></thead><tbody><tr><td>R1</td><td>$36</td></tr><tr><td>R2</td><td>$54</td></tr><tr><td>R3</td><td>$60</td></tr></tbody><tfoot><tr><th>Total</th><th>$150</th></tr></tfoot></table>
+<table aria-label="List B"><thead><tr><th>ID</th><th>List B</th></tr></thead><tbody><tr><td>R3</td><td>$60</td></tr><tr><td>R1</td><td>$40</td></tr><tr><td>R2</td><td>$50</td></tr></tbody><tfoot><tr><th>Total</th><th>$150</th></tr></tfoot></table></div>
+<form id="quiz" hidden><fieldset><legend>Select every ID whose amount changed.</legend>
+<label><input type="checkbox" value="R1">R1</label><label><input type="checkbox" value="R2">R2</label><label><input type="checkbox" value="R3">R3</label><button>Check my answer</button></fieldset></form>
+<p id="feedback" role="status"></p>
+<details id="solution"><summary>Show the answer and the arithmetic</summary><p><b>R1 and R2 changed.</b> Subtract B from A for each ID.</p><ul><li>R1 &nbsp; $36 − $40 = −$4</li><li>R2 &nbsp; $54 − $50 = +$4</li><li>R3 &nbsp; $60 − $60 = $0</li></ul>One difference cancels the other. Check the original invoices before deciding which list to correct.</details>
+<section><h2>Try the check in Excel</h2>
+<p>Put List A in A2:B4 and List B in D2:E4, with IDs on the left. Leave out the totals. Use numeric amounts and simple IDs such as R1. Enter this in C2 and fill down to C4.</p>
+<code>=IF(AND(COUNTIF($A$2:$A$4,A2)=1,COUNTIF($D$2:$D$4,A2)=1),B2-INDEX($E$2:$E$4,MATCH(A2,$D$2:$D$4,0)),"Check ID")</code>
+<p>Expect −4, 4 and 0. “Check ID” means the ID is missing or duplicated. Investigate it before comparing amounts.</p>
+<p>To catch an ID that appears only in B or is repeated there, enter this in F2 and fill down to F4.</p>
+<code>=IF(AND(COUNTIF($A$2:$A$4,D2)=1,COUNTIF($D$2:$D$4,D2)=1),"OK","Check ID")</code>
+<p>Change R3 in List B to R4. C4 flags the missing R3, and F2 flags the new R4. Restore R3 and try duplicating an ID.</p><small>Formulas use English function names and comma separators. Adjust separators for your Excel locale.</small></section>
+<p class="eyebrow">More practice on Whop</p><div class="kits">
+<article><h2>Four free exercises</h2>Meeting notes, Excel checks, test design and bug reports.<p>Join free and open Content. No purchase required.</p><a class="btn" href="https://whop.com/math-the-japanese-way/meeting-notes-to-weekly-update-free-ai-prompt/?utm_source=worklab&amp;utm_medium=referral&amp;utm_campaign=invoice_quiz&amp;utm_content=free">Get the exercises</a></article>
+<article><h2>Excel kit · $12 once</h2>Practice with 33 issues across two 500-row lists.<p>Includes an answer key, an illustrated guide and a blank desktop Excel workbook for your own lists.</p><a class="btn" href="https://whop.com/math-the-japanese-way/excel-reconciliation-kit-compare-two-lists/?utm_source=worklab&amp;utm_medium=referral&amp;utm_campaign=invoice_quiz&amp;utm_content=excel">View the Excel kit</a></article></div>
+<small>These are my own products. The quiz runs in your browser. No files are uploaded.</small></main>
+<footer>Takayuki Suda · Created with AI assistance <a href="/worklab/about/">About / 運営者</a></footer>
+<script>
+const quiz=document.getElementById('quiz'), feedback=document.getElementById('feedback'), answer=document.getElementById('solution');
+quiz.hidden=false;
+quiz.addEventListener('change',()=>{feedback.textContent='';answer.open=false});
+quiz.addEventListener('submit',e=>{e.preventDefault();const ids=[...quiz.querySelectorAll('input:checked')].map(v=>v.value).join(',');
+answer.open=ids==='R1,R2';
+feedback.textContent=answer.open?'Correct! The two differences cancel out.':!ids?'Pick at least one ID to try.':ids.includes('R3')?'R3 is $60 in both lists. Try matching by ID again.':'One more invoice changed. Check both R1 and R2.'});
+</script></body></html>
