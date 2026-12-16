@@ -1,10 +1,10 @@
 'use strict';
 function solve(i,a,c=0,n=4){
  const [x,y,z,w,m,l]=a;
- const fmt=v=>Number(v.toFixed(2)).toLocaleString('ja-JP'),time=v=>fmt(Math.abs(v))+'分',diff=v=>v===0?'差はありません':time(v)+(v>0?'の短縮':'の増加');
+ const fmt=v=>Number(v.toFixed(2)).toLocaleString('ja-JP'),time=v=>fmt(Math.abs(v))+'分',diff=v=>v===0?'0分（変化なし）':time(v)+(v>0?'の短縮':'の増加');
  switch(i){
- case 0:return ['月に'+diff((x-y-z)*w),'AIを使うと1本 '+fmt(y+z)+'分。1本あたり'+diff(x-y-z)+'。'];
- case 1:return ['初週は'+diff((x-y)*z-w),'翌週からは準備を除き、週に'+diff((x-y)*z)+'。'];
+ case 0:return ['月間の差　'+diff((x-y-z)*w),'AIを使うと1本 '+fmt(y+z)+'分。1本あたり'+diff(x-y-z)+'。'];
+ case 1:return ['初週の差　'+diff((x-y)*z-w),'翌週からは準備を除き、週に'+diff((x-y)*z)+'。'];
  case 2:case 3:return [c+' / '+n+' 項目を確認',c===n?'最後に、受け取る人の立場で一度読み返しましょう。':'下の確認項目を読み、実際に照合できたものを選んでください。'];
  case 4:return ['月の合計で'+diff((x*(y-z)-w)*m),'毎回の会議で全員合わせて'+diff(x*(y-z))+'。追加の準備時間は合計で毎回'+fmt(w)+'分です。'];
  case 5:{let t=(x-y)*z-w*60-m*12;return [diff(t),'変更前の作業は年'+fmt(x*z/60)+'時間。準備と保守を含めた変更後は年'+fmt(y*z/60+w+m/5)+'時間です。']}
