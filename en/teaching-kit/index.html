@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free QA and Excel Worksheets with Answer Keys | Work Lab</title>
+<meta name="description" content="Print three short classroom activities on boundary values, checkout rules and invoice reconciliation. Separate instructor answer keys, CSV files and newsletter copy.">
+<link rel="canonical" href="https://takayuki-suda.github.io/worklab/en/teaching-kit/">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:950px;padding:24px;background:#f6f6ef;color:#163839;font:17px/1.55 system-ui;overflow-wrap:anywhere}
+header,nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}header{border-bottom:1px solid #91ada4;padding-bottom:14px}a{color:#00634e;font-weight:650}h1,h2{line-height:1.1;letter-spacing:-.04em}h1{font-size:clamp(36px,6vw,62px)}h2{font-size:28px}button,select,textarea{font:inherit;max-width:100%;padding:10px;border:1px solid #638578;border-radius:9px;background:white;color:inherit}button,summary,select{cursor:pointer;font-weight:650}button{background:#075a48;color:white}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #df9015}summary{padding:13px 0}textarea{width:100%;min-height:180px;margin:12px 0}article,aside{margin:18px 0;padding:22px;background:white;border-radius:16px;border:1px solid #cad9d2}article b{color:#006652}aside{background:#ddf2e3}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px;border-bottom:1px solid #bacfc5}footer{font-size:14px}label{display:block;margin:8px 0}.printKeySource,.lines,.printKey{display:none} @media(max-width:510px){body{padding:12px}article,aside{padding:14px}table{font-size:15px}}
+@page{margin:16mm}
+@media print{.printKeySource{display:block}body{font:12pt/1.45 Arial;color:black;background:white;margin:0;padding:0}header,aside,nav,details,footer,.intro,.controls{display:none}article{break-after:page;padding:0;border:0;margin:0}article:last-of-type{break-after:auto}article h2{font-size:22pt}.lines{display:block;height:26mm;border-bottom:1px solid gray}.keys .lines{display:none}.keys .printKey{display:block;border-top:1px solid #444;padding-top:10px}a{color:black}}
+</style></head><body><header><strong>WORK LAB / TEACHING KIT</strong><a href="../">All exercises</a></header>
+<div class="intro"><h1>Three five-minute lessons</h1><p>Print a worksheet for each pair. Give learners a minute to predict, two to compare results and two to explain the discrepancy. Each lesson stands alone. No sign-up required.</p></div>
+<nav><button id="student">Print student pages</button><button id="teacher">Print with answer keys</button><a href="#share">Share a lesson ↓</a></nav>
+<main>
+<article><b>01 / BOUNDARY TESTING</b><h2>Which test catches the error?</h2>
+<p>A booking form accepts integer quantities from 1 through 6, inclusive. It rejects all other integers. There is no rule for blank or fractional entries.</p>
+<p>Write Accept, Reject or Ask for each input before comparing results.</p>
+<table><tr><th>Input</th><th>0</th><th>1</th><th>2</th><th>5</th><th>6</th><th>7</th><th>1.5</th></tr><tr><th>Expect</th><td>__</td><td>__</td><td>__</td><td>__</td><td>__</td><td>__</td><td>__</td></tr></table>
+<p>In a simulated run, the form accepts 1, 2 and 5. It rejects 0, 6 and 7. Which result contradicts the rule? Write one question for the product owner.</p><div class="lines"></div>
+<details><summary>Instructor answer key</summary><p>Reject, Accept, Accept, Accept, Accept, Reject, Ask. Only 6 exposes the failure. Both 5 and 7 behave as expected. Ask whether fractional entries should be rejected or handled another way. No result was observed for 1.5.</p></details>
+<p class="controls"><a href="../boundary-value-testing/">Try the booking quiz and download CSV files →</a></p></article>
+<article><b>02 / CHECKOUT RULES</b><h2>How much should the customer pay?</h2>
+<p>Each order starts at $55. Shipping is free if the discounted amount is at least $50. Otherwise it costs $8. Ignore tax.</p>
+<table><tr><th>Discount</th><th>After discount</th><th>Shipping</th><th>Total</th></tr><tr><td>$5.01</td><td></td><td></td><td></td></tr><tr><td>$5.00</td><td></td><td></td><td></td></tr><tr><td>$4.99</td><td></td><td></td><td></td></tr></table>
+<p>All three orders shipped free in a simulation. Report the error. Suggest one extra test to distinguish rounding to the nearest dollar from checking the original price.</p><div class="lines"></div>
+<details><summary>Instructor answer key</summary><p>$49.99 + $8 = $57.99. The other orders cost $50 and $50.01 with free shipping. Only the first order was undercharged. Try a $7 discount. Rounding $48 still gives $48, so shipping costs $8. Checking $55 instead would give free shipping.</p></details>
+<p class="controls"><a href="../shipping-fee-test/">Run the checkout exercise →</a></p></article>
+<article><b>03 / EXCEL RECONCILIATION</b><h2>Would you approve this payment list?</h2>
+<p>Both reports total $150. Each invoice ID should appear exactly once per report. Match by ID, then compute the new amount minus the original.</p>
+<table><tr><th>Original ID</th><th>USD</th><th>New ID</th><th>USD</th></tr><tr><td>R1</td><td>36</td><td>R3</td><td>60</td></tr><tr><td>R2</td><td>54</td><td>R1</td><td>40</td></tr><tr><td>R3</td><td>60</td><td>R2</td><td>50</td></tr></table>
+<p>Which IDs need review? Explain why the totals alone cannot establish accuracy. What would you check before using a lookup?</p><div class="lines"></div>
+<details><summary>Instructor answer key</summary><p>R1 increased by $4. R2 decreased by $4. R3 did not change. The two differences cancel. Hold approval until the differences are explained. Check for missing and duplicate IDs in both reports before matching amounts.</p></details>
+<p class="controls"><a href="../compare-excel-lists/">Try the second export with a duplicate ID →</a></p></article></main>
+<aside id="share"><h2>Share a free lesson</h2><p>Choose a prompt for your class or newsletter. The text contains one free exercise link and no paid offer.</p>
+<label for="lesson">Lesson</label><select id="lesson"><option>Ticket limits</option><option>Shipping fees</option><option>Invoice matching</option></select>
+<label for="pitch">Editable invitation</label><textarea id="pitch"></textarea><button id="copy">Copy invitation</button> <output id="msg" aria-live="polite"></output>
+<h3>Optional workbook referrals</h3><p>Free links do not earn commissions. For paid workbooks, check the terms in your own Whop account. Use your personal product link and disclose any commission before recommending it.</p><a href="../#partners">Read the instructor guide</a> · <a href="https://whop.com/math-the-japanese-way/affiliates">Open Whop partner portal ↗</a></aside>
+<footer>Work Lab · Takayuki Suda · Fictional examples created with AI assistance. Print these free pages for your class.</footer>
+<script>
+const byId=id=>document.getElementById(id)
+document.querySelectorAll('article').forEach(a=>{const k=document.createElement('p');k.className='printKey';k.textContent='Instructor key — '+a.querySelector('details p').textContent;a.append(k);const f=document.createElement('p');f.className='printKeySource';f.style.fontSize='10pt';f.textContent='Work Lab · Takayuki Suda · '+a.querySelector('a').href;a.append(f)})
+byId('student').onclick=()=>{document.body.classList.remove('keys');window.print()}
+byId('teacher').onclick=()=>{document.body.classList.add('keys');window.print()}
+window.onafterprint=()=>document.body.classList.remove('keys')
+function update(){const i=byId('lesson').selectedIndex;byId('msg').textContent='';byId('pitch').value=['A ticket form should accept 1 through 6 tickets. If 5 works and 7 fails, what have we missed? Try this free boundary testing exercise.','A $55 order qualifies for free shipping at $50 after discounts. What changes if a $5 coupon becomes $5.01? Work through three carts in this free QA exercise.','Two invoice reports total $150 each. Would you approve them? Try this free invoice matching exercise and explain what the totals can hide.'][i]+'\n'+document.querySelectorAll('article a')[i].href}
+byId('lesson').onchange=update;update()
+byId('copy').onclick=async()=>{try{await navigator.clipboard.writeText(byId('pitch').value);byId('msg').textContent='Copied.'}catch{byId('pitch').select();byId('msg').textContent='Text selected. Use Copy.'}}
+</script></body></html>
