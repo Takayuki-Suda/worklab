@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Two Excel Columns for Missing IDs and Duplicates | Work Lab</title>
+<meta name="description" content="Paste two columns from Excel, find missing or repeated IDs and export filtered results to CSV. No file upload or sign-up.">
+<link rel="canonical" href="https://takayuki-suda.github.io/worklab/en/compare-two-lists/">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw;max-width:1140px;color:#103538;background:#f6f6ef;font:17px/1.55 system-ui;overflow-wrap:anywhere}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{padding:20px 0;border-bottom:1px solid #b4c6bf}a{color:#006052;font-weight:650;text-underline-offset:4px}h1,h2,h3{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(38px,6vw,72px);margin:32px 0 12px;max-width:850px}h2{font-size:32px}h3{font-size:23px;margin:12px 0}main>p{max-width:670px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:30px 0}article{background:white;padding:22px;border:1px solid #c9d8ce;border-radius:18px;display:flex;flex-direction:column}small{font-weight:750;letter-spacing:.07em;color:#006052}article a{margin-top:auto;padding:12px 0 0}article p{margin:0 0 20px}aside{background:#103538;color:white;padding:clamp(18px,4vw,42px);border-radius:18px}aside h2{margin:0}aside a{color:#abf8df}li{margin:12px 0}ol{padding-left:23px}nav{justify-content:flex-start}nav a{display:inline-block;padding:12px 16px;background:#bbf1be;color:#103538;border-radius:10px}details{padding:16px 0;border-bottom:1px solid #45706b}summary{cursor:pointer;font-weight:700}footer{font-size:14px}a:focus-visible,summary:focus-visible{outline:3px solid #e89920}
+
+body{max-width:1000px}h1{font-size:clamp(36px,6vw,58px);max-width:760px}h2{font-size:28px}article{display:block;margin:22px 0}article h2{margin-top:6px}button,textarea,select{background:white;color:#103538;border:1px solid #789b8d;border-radius:9px;font:inherit;padding:10px 14px;max-width:100%}button,select{cursor:pointer;font-weight:600}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d87c24}button.primary{background:#075c50;color:white}button:hover{border-color:#003634}button:disabled{opacity:.5;cursor:default}textarea{width:100%;display:block;min-height:170px;font:16px/1.55 monospace;margin-top:8px}label{font-weight:650;min-width:0}input{height:19px;width:19px;vertical-align:middle;accent-color:#075c50}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:16px}th,td{padding:9px 4px;border-bottom:1px solid #c1d6ce;text-align:left}th{color:#065f52}.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr}.msg{font-weight:650;color:#075c50;margin-top:14px}.summary{background:#def2df;padding:14px;border-radius:10px;margin:16px 0}aside{margin:24px 0}footer{margin-top:24px}nav{gap:9px}code{font-size:15px}details p{margin-bottom:8px}[hidden]{display:none!important}@media(max-width:610px){body{padding:0 13px}.grid{grid-template-columns:1fr}textarea{min-height:110px}table{font-size:14px}article{padding:14px}button,select{font-size:15px}nav a{padding:11px}}
+</style></head><body>
+<header><strong>WORK LAB / EN</strong><a href="../">Free exercises</a></header><main><h1>Compare two Excel columns</h1>
+<p>Find missing IDs, repeated values and differences in counts. Copy one column per box without the header. Input stays in your browser. Use the sample to try it first.</p>
+<article><div class="grid"><label>List A · Original<textarea id="a" spellcheck="false" autocomplete="off" placeholder="One ID per line"></textarea></label><label>List B · New<textarea id="b" spellcheck="false" autocomplete="off" placeholder="One ID per line"></textarea></label></div>
+<p><label><input type="checkbox" id="exact" checked> Match case</label> · Keep R1 and r1 separate.</p>
+<nav><button class="primary" id="go">Compare lists</button><button id="example">Replace with example</button><button id="reset">Clear lists</button></nav>
+<div role="status" id="info" class="msg"></div><div hidden id="output"><div class="summary" id="summary"></div>
+<label>Show <select id="mode"><option>All IDs</option><option>Only in A</option><option>Only in B</option><option>Duplicates</option><option>Different counts</option><option>In both lists</option></select></label>
+<table><thead><tr><th style="width:32%">ID</th><th>A</th><th>B</th><th>Finding</th></tr></thead><tbody id="body"></tbody></table>
+<p id="status" role="status"></p><nav><button id="prev">Previous</button><button id="next">Next</button><button class="primary" id="save">Export filtered CSV</button></nav>
+<p>Export includes every row in this filter. Import ID as Text in Excel to preserve leading zeros. Formula-like prefixes such as =, +, - and @ get a leading apostrophe in the CSV.</p></div></article>
+<h2>Why two lists of five rows can disagree</h2>
+<p>In the example, only R2 appears exactly once in both lists. R3 occurs twice in A and once in B. R4 appears twice in B and never in A. It counts as both missing from A and repeated in B, so the summary categories overlap.</p>
+<details><summary>Why do 001 and 1 appear separately?</summary><p>IDs are compared as text. A leading zero can be part of a product code. If Excel has already removed those zeros, check the original source before matching.</p></details>
+<details><summary>How are spaces and case handled?</summary><p>Blank lines and outer whitespace are ignored. Internal spaces stay. Turn off Match case to compare lowercase forms. The table shows the first spelling encountered. A blank list is treated as empty.</p></details>
+<details><summary>What can I paste?</summary><p>Up to 10,000 nonblank rows and 500,000 characters per list. Use one ID per line, up to 160 characters each. Paste values, not a whole CSV file. Tabs and multiple columns are rejected. This tool compares IDs and counts, not invoice amounts.</p></details>
+<aside><h2>Next, compare the amounts</h2><p><a href="../compare-excel-lists/#invoice-check">Try the free invoice quiz</a> or <a href="../compare-excel-lists/">get two practice CSVs and Excel formulas</a>.</p><p>Optional paid practice · My Excel Reconciliation Kit includes two 500-row lists with 33 issues and an answer key. US$12 once.</p><nav><a href="https://whop.com/math-the-japanese-way/excel-reconciliation-kit-compare-two-lists/?utm_source=worklab&amp;utm_medium=referral&amp;utm_campaign=id_compare">View the Excel workbook ↗</a></nav></aside><p><a href="../partners/">Share a free exercise with your class →</a></p></main><footer>Takayuki Suda · Created with AI assistance <a href="/worklab/about/">About Work Lab</a></footer><script>const el=id=>document.getElementById(id)
+function compare(a,b,exact){
+const counts=new Map(),totals=[0,0]
+for(const [side,text] of [a,b].entries()){
+if(text.length>500000)throw Error('Use up to 500,000 characters per list.')
+for(const line of text.split(/\r\n?|\n/)){
+const id=line.trim()
+if(!id)continue
+if(line.includes('\t'))throw Error('Paste one column per box. Tabs indicate more than one column.')
+if(id.length>160)throw Error('Use IDs of 160 characters or fewer.')
+if(++totals[side]>10000)throw Error('Use up to 10,000 nonblank rows per list.')
+const key=exact?id:id.toLowerCase()
+if(!counts.has(key))counts.set(key,{id,a:0,b:0})
+counts.get(key)[side?'b':'a']++
+}}
+if(!counts.size)throw Error('Paste at least one ID or load the example.')
+return {totals,rows:Array.from(counts.values())}}
+function flags(r){return [!r.b?'Only A':!r.a?'Only B':'Both',r.a>1?'Duplicate A':'',r.b>1?'Duplicate B':''].filter(Boolean).join(' · ')}
+function safe(v){return '"'+(/^[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/.test(v)?"'":"")+String(v).replace(/"/g,'""')+'"'}
+function csv(rows){return ['ID,Count A,Count B,Finding',...rows.map(r=>[safe(r.id),r.a,r.b,safe(flags(r))].join(','))].join('\r\n')}
+let rows=[],view=[],page=0
+function clearView(){rows=[];view=[];el('output').hidden=true;el('info').textContent='';el('body').replaceChildren()}
+function draw(){el('body').replaceChildren();let start=page*25
+for(const r of view.slice(start,start+25)){const tr=el('body').insertRow();for(const v of [r.id,r.a,r.b,flags(r)])tr.insertCell().textContent=v}
+el('status').textContent=view.length?(start+1)+'–'+Math.min(view.length,start+25)+' of '+view.length+' IDs':'No IDs in this view.'
+el('prev').disabled=!page;el('next').disabled=start+25>=view.length;el('save').disabled=!view.length}
+function selectView(){page=0;view=rows.filter([()=>true,r=>!r.b,r=>!r.a,r=>r.a>1||r.b>1,r=>r.a!==r.b,r=>r.a&&r.b][el('mode').selectedIndex]);draw()}
+function run(){clearView();try{const result=compare(el('a').value,el('b').value,el('exact').checked);rows=result.rows
+el('info').textContent=result.totals[0]+' rows in A · '+result.totals[1]+' rows in B · '+rows.length+' distinct IDs'
+el('summary').textContent=rows.filter(r=>!r.b).length+' only in A · '+rows.filter(r=>!r.a).length+' only in B · '+rows.filter(r=>r.a>1||r.b>1).length+' repeated in at least one list'
+el('mode').selectedIndex=0;el('output').hidden=false;selectView()}catch(e){el('info').textContent=e.message}}
+el('go').onclick=run;el('mode').onchange=selectView;el('next').onclick=()=>{page++;draw()};el('prev').onclick=()=>{page--;draw()}
+el('a').oninput=el('b').oninput=el('exact').onchange=clearView
+el('reset').onclick=()=>{el('a').value=el('b').value='';el('exact').checked=true;clearView()}
+el('example').onclick=()=>{el('a').value='001\nR2\nR3\nR3\nR5';el('b').value='1\nR2\nR3\nR4\nR4';el('exact').checked=true;run()}
+el('save').onclick=()=>{const url=URL.createObjectURL(new Blob(['\uFEFF',csv(view)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='worklab-id-check.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}</script></body></html>
