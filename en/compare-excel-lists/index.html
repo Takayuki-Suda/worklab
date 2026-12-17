@@ -17,7 +17,7 @@
 <label><input type="checkbox" value="R1">R1</label><label><input type="checkbox" value="R2">R2</label><label><input type="checkbox" value="R3">R3</label><button>Check my answer</button></fieldset></form>
 <p id="feedback" role="status"></p>
 <details id="solution"><summary>Show the answer and the arithmetic</summary><p><b>R1 and R2 changed.</b> Subtract the original amount (List A) from the new amount (List B) for each ID.</p><ul><li>R1 &nbsp; $40 − $36 = +$4</li><li>R2 &nbsp; $50 − $54 = −$4</li><li>R3 &nbsp; $60 − $60 = $0</li></ul>One difference cancels the other. Check the original invoices before deciding which list to correct.</details>
-<section><h2>Try the check in Excel</h2>
+<section><h2>Try the check in Excel</h2><p><a class="btn" download="WorkLab-Invoices-AB.csv" href="data:text/csv;charset=utf-8,Original%20ID%2COriginal%20USD%2CChange%2CNew%20ID%2CNew%20USD%2CID%20check%0D%0AR1%2C36%2C%2CR3%2C60%2C%0D%0AR2%2C54%2C%2CR1%2C40%2C%0D%0AR3%2C60%2C%2CR2%2C50%2C">Download Lists A and B · CSV</a></p><p>Open the CSV in Excel. Columns C and F are blank for your formulas. If the data appears in one column, import it with a comma delimiter. Save as an Excel workbook to keep formulas.</p>
 <p>Put List A in A2:B4 and List B in D2:E4, with IDs on the left. Leave out the totals. Use numeric amounts and simple IDs such as R1. Enter this in C2 and fill down to C4.</p>
 <code>=IF(AND(COUNTIF($A$2:$A$4,A2)=1,COUNTIF($D$2:$D$4,A2)=1),INDEX($E$2:$E$4,MATCH(A2,$D$2:$D$4,0))-B2,"Check ID")</code>
 <p>Expect +4, −4 and 0. Positive means the new amount increased. “Check ID” means the ID is missing or duplicated. Investigate it before comparing amounts.</p>
@@ -30,7 +30,7 @@
 <table aria-label="List C"><caption>List C · New export</caption><thead><tr><th>ID</th><th>Amount</th></tr></thead><tbody><tr><td>R1</td><td>$36</td></tr><tr><td>R2</td><td>$50</td></tr><tr><td>R3</td><td>$60</td></tr><tr><td>R1</td><td>$4</td></tr></tbody><tfoot><tr><th>Total</th><th>$150</th></tr></tfoot></table>
 <details style="margin-bottom:0"><summary>Reveal the trap and try the Excel check</summary>
 <p><strong>Keep R1 open.</strong> A lookup that stops at the first match returns $36. The last row puts another $4 under the same ID. Check the source invoice before combining or deleting either entry.</p><p><strong>Check R2 as well.</strong> List C shows $50 against $54 in List A. That $4 shortfall offsets the extra $4 under R1. R3 matches at $60. Equal totals hide both issues.</p>
-<p>On a fresh sheet, enter the four IDs in D2:D5. In F2, count how often the first ID appears.</p>
+<p><a class="btn" download="WorkLab-Invoices-AC.csv" href="data:text/csv;charset=utf-8,Original%20ID%2COriginal%20USD%2C%2CExport%20ID%2CExport%20USD%2CCount%0D%0AR1%2C36%2C%2CR1%2C36%2C%0D%0AR2%2C54%2C%2CR2%2C50%2C%0D%0AR3%2C60%2C%2CR3%2C60%2C%0D%0A%2C%2C%2CR1%2C4%2C">Download Lists A and C · CSV</a></p><p>Use the second CSV or start a fresh sheet. Put the four export IDs in D2:D5. In F2, count how often the first ID appears.</p>
 <code>=COUNTIF($D$2:$D$5,D2)</code>
 <p>Fill down to F5. You should see <strong>2, 1, 1, 2</strong>. Both rows marked 2 need review. The earlier three-row range would miss the last R1.</p></details>
 </section>
