@@ -16,7 +16,7 @@ body{max-width:1000px}h1{font-size:clamp(36px,6vw,58px);max-width:760px}h2{font-
 <h2>Why a page count can mislead you</h2>
 <p>Five full pages hold 100 records. One more record needs a sixth page. That calculation gives you a useful check, but a repeated ID can take the place of a missing one.</p>
 <p>In Run A, page 1 ends at ID 20 and page 2 starts at ID 20. The second page still has 20 rows because ID 21 is absent. Counting rows gives 101. Counting distinct IDs gives 100.</p>
-<h2>How to reproduce the problem</h2>
+<h2>How to reproduce the problem</h2><p><a href="../bug-report-builder/">Open the report builder and choose Missing record →</a></p>
 <ol><li>Start with a fixed list of IDs 1 through 101. Sort by ID and set the page size to 20.</li><li>Record the last ID on page 1 and the first two on page 2.</li><li>Expect 20, then 21 and 22. Run A shows 20, then 20 and 22.</li><li>Collect all IDs, compare them with the source and check how many times each one occurs. A set comparison alone would miss extra duplicate rows if all expected IDs were present.</li></ol>
 <p><a href="../compare-two-lists/">Compare the source and exported IDs in your browser →</a></p>
 <details><summary>What if records change while I am testing?</summary><p>Reproduce the issue with a frozen dataset first. If records can be inserted during browsing, clarify whether users should see a snapshot or live changes. If timestamps can tie, specify a secondary sort key such as the unique ID.</p></details>
