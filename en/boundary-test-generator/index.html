@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Boundary Value Test Case Generator with CSV Export | Work Lab</title>
+<meta name="description" content="Enter an inclusive integer range to generate boundary test cases and expected results. Download a CSV for manual testing. No account required.">
+<link rel="canonical" href="https://takayuki-suda.github.io/worklab/en/boundary-test-generator/">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw;max-width:1140px;color:#103538;background:#f6f6ef;font:17px/1.55 system-ui;overflow-wrap:anywhere}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{padding:20px 0;border-bottom:1px solid #b4c6bf}a{color:#006052;font-weight:650;text-underline-offset:4px}h1,h2,h3{line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(38px,6vw,72px);margin:32px 0 12px;max-width:850px}h2{font-size:32px}h3{font-size:23px;margin:12px 0}main>p{max-width:670px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:30px 0}article{background:white;padding:22px;border:1px solid #c9d8ce;border-radius:18px;display:flex;flex-direction:column}small{font-weight:750;letter-spacing:.07em;color:#006052}article a{margin-top:auto;padding:12px 0 0}article p{margin:0 0 20px}aside{background:#103538;color:white;padding:clamp(18px,4vw,42px);border-radius:18px}aside h2{margin:0}aside a{color:#abf8df}li{margin:12px 0}ol{padding-left:23px}nav{justify-content:flex-start}nav a{display:inline-block;padding:12px 16px;background:#bbf1be;color:#103538;border-radius:10px}details{padding:16px 0;border-bottom:1px solid #45706b}summary{cursor:pointer;font-weight:700}footer{font-size:14px}a:focus-visible,summary:focus-visible{outline:3px solid #e89920}
+
+body{max-width:950px}h1{font-size:clamp(36px,6vw,60px)}button,input,select,textarea{font:inherit;border:1px solid #809e92;border-radius:9px;max-width:100%;min-width:0;padding:10px;background:white;color:inherit}button{cursor:pointer;background:#006052;color:white;font-weight:650}button:disabled{opacity:.55;cursor:default}label{display:block;font-weight:650;margin-bottom:10px}input,select,textarea{width:100%;margin-top:5px;font-weight:400}textarea{height:210px}output{display:block;font-weight:bold;margin:10px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cols>*{min-width:0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px 5px;text-align:left;border-bottom:1px solid #c9d8ce}th{font-size:14px}article{margin:18px 0}article h2{margin-top:6px}article a{padding:0}aside h2{font-size:26px}aside{margin:20px 0}.ok{color:#00634e}.no{color:#983b1d}button:focus-visible{outline:3px solid #edaf39}@media(max-width:530px){article{padding:14px}.cols{grid-template-columns:1fr;gap:2px}table{font-size:14px}body{padding:0 12px}}
+</style></head><body>
+<header><strong>WORK LAB / EN</strong><a href="../">All exercises</a></header><main><h1>Boundary value test case generator</h1><p>Enter the smallest and largest allowed integers. Generate the values just below, at and just above each end of the range. Both endpoints count as valid.</p>
+<article><form id="range" novalidate><div class="cols"><label>Minimum<input id="lo" type="text" value="1" maxlength="20"></label><label>Maximum<input id="hi" type="text" value="6" maxlength="20"></label></div>
+<nav><button type="submit">Generate cases</button><button id="example" type="button">Try −2 to 2</button></nav></form>
+<p><small>Whole numbers from −999,999,999 to 999,999,999. Use digits without commas. Inputs stay in this page.</small></p>
+<output id="info" aria-live="polite"></output><div id="results" hidden><table><thead><tr><th>Input</th><th>Expected</th><th>Position</th></tr></thead><tbody id="rows"></tbody></table><p></p><nav><button id="csv">Download CSV</button><button id="copy">Copy for Excel</button></nav><output id="note" aria-live="polite"></output></div></article>
+<h2>Why test both sides?</h2><p>For a limit of 1 to 6, an implementation that accepts only values below 6 gets both 5 and 7 right. Testing 6 exposes the error. When the endpoints are close, one value can cover two positions. The table combines those rows.</p>
+<details><summary>What does the CSV include?</summary><p>Each row contains an input, its expected result and its position. Actual result and status are blank. Record them after you run your tests. The generator does not run your application.</p></details>
+<details><summary>What if a value is blank or fractional?</summary><p>This exercise covers integer limits only. Ask the owner of the requirement how to handle blanks, fractions, text and formatting. Add separate cases once the behavior is specified.</p></details>
+<aside><h2>Design the rest of the test plan</h2><p><a href="../boundary-value-testing/">Try the free ticket exercise</a> or <a href="../qa-interview/">practice explaining your choices in a QA interview</a>.</p><p>Optional paid practice · My Excel workbook includes 24 worked cases, a blank workbook and five optional review prompts. US$12 once.</p><nav><a href="https://whop.com/math-the-japanese-way/software-testing-from-rules-to-test-cases/?utm_source=worklab&amp;utm_medium=referral&amp;utm_campaign=boundary_generator">View the workbook on Whop ↗</a></nav></aside><p><a href="../partners/">Teaching this topic? Get free lesson prompts →</a></p></main><footer>Takayuki Suda · Created with AI assistance <a href="/worklab/about/">About Work Lab</a></footer><script>const get=id=>document.getElementById(id)
+function cases(a,b){
+const parse=v=>/^-?\d{1,9}$/.test(v.trim())?Number(v):NaN
+const l=parse(a),h=parse(b)
+if(!Number.isInteger(l)||!Number.isInteger(h))throw Error('Enter both limits using 1 to 9 digits and an optional minus sign.')
+if(l>h)throw Error('Minimum cannot exceed maximum.')
+const map=new Map()
+for(const [edge,name] of [[l,'minimum'],[h,'maximum']]){
+for(let d=-1;d<=1;d++){const n=edge+d;const pos=['Below ','At ','Above '][d+1]+name
+map.set(n,[...(map.get(n)||[]),pos])}}
+return [...map.keys()].sort((a,b)=>a-b).map(n=>[String(n),n>=l&&n<=h?'Accept':'Reject',map.get(n).join(' / '),'',''])}
+let data=[]
+function clear(){data=[];get('results').hidden=true;get('rows').replaceChildren();get('note').textContent='';get('info').textContent=''}
+function run(){clear();try{const list=cases(get('lo').value,get('hi').value);data=[['Input','Expected','Position','Actual result','Status'],...list]
+for(const row of list){const tr=get('rows').insertRow();for(const v of row.slice(0,3))tr.insertCell().textContent=v;tr.cells[1].className=row[1]==='Accept'?'ok':'no'}
+get('info').textContent=list.length+' unique test cases';get('results').hidden=false}catch(e){get('info').textContent=e.message}}
+get('range').onsubmit=e=>{e.preventDefault();run()};get('range').oninput=clear
+get('example').onclick=()=>{get('lo').value='-2';get('hi').value='2';run()}
+const exportText=sep=>data.map(r=>r.join(sep)).join('\r\n')
+get('csv').onclick=()=>{const a=document.createElement('a');a.download='boundary-cases.csv';a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(exportText(','));a.click()}
+get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(exportText('\t'));get('note').textContent='Copied. Paste into cell A1.'}catch{get('note').textContent='Clipboard unavailable. Use Download CSV instead.'}}
+run()</script></body></html>
