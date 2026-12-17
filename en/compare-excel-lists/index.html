@@ -16,11 +16,11 @@
 <form id="quiz" hidden><fieldset><legend>Select every ID whose amount changed.</legend>
 <label><input type="checkbox" value="R1">R1</label><label><input type="checkbox" value="R2">R2</label><label><input type="checkbox" value="R3">R3</label><button>Check my answer</button></fieldset></form>
 <p id="feedback" role="status"></p>
-<details id="solution"><summary>Show the answer and the arithmetic</summary><p><b>R1 and R2 changed.</b> Subtract B from A for each ID.</p><ul><li>R1 &nbsp; $36 − $40 = −$4</li><li>R2 &nbsp; $54 − $50 = +$4</li><li>R3 &nbsp; $60 − $60 = $0</li></ul>One difference cancels the other. Check the original invoices before deciding which list to correct.</details>
+<details id="solution"><summary>Show the answer and the arithmetic</summary><p><b>R1 and R2 changed.</b> Subtract the original amount (List A) from the new amount (List B) for each ID.</p><ul><li>R1 &nbsp; $40 − $36 = +$4</li><li>R2 &nbsp; $50 − $54 = −$4</li><li>R3 &nbsp; $60 − $60 = $0</li></ul>One difference cancels the other. Check the original invoices before deciding which list to correct.</details>
 <section><h2>Try the check in Excel</h2>
 <p>Put List A in A2:B4 and List B in D2:E4, with IDs on the left. Leave out the totals. Use numeric amounts and simple IDs such as R1. Enter this in C2 and fill down to C4.</p>
-<code>=IF(AND(COUNTIF($A$2:$A$4,A2)=1,COUNTIF($D$2:$D$4,A2)=1),B2-INDEX($E$2:$E$4,MATCH(A2,$D$2:$D$4,0)),"Check ID")</code>
-<p>Expect −4, 4 and 0. “Check ID” means the ID is missing or duplicated. Investigate it before comparing amounts.</p>
+<code>=IF(AND(COUNTIF($A$2:$A$4,A2)=1,COUNTIF($D$2:$D$4,A2)=1),INDEX($E$2:$E$4,MATCH(A2,$D$2:$D$4,0))-B2,"Check ID")</code>
+<p>Expect +4, −4 and 0. Positive means the new amount increased. “Check ID” means the ID is missing or duplicated. Investigate it before comparing amounts.</p>
 <p>To catch an ID that appears only in B or is repeated there, enter this in F2 and fill down to F4.</p>
 <code>=IF(AND(COUNTIF($A$2:$A$4,D2)=1,COUNTIF($D$2:$D$4,D2)=1),"OK","Check ID")</code>
 <p>Change R3 in List B to R4. C4 flags the missing R3, and F2 flags the new R4. Restore R3 and try duplicating an ID.</p><small>Formulas use English function names and comma separators. Adjust separators for your Excel locale.</small></section>
