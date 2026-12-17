@@ -10,7 +10,7 @@ body{max-width:950px}h1{font-size:clamp(36px,6vw,60px)}button,input,select,texta
 <header><strong>WORK LAB / EN</strong><a href="../">All exercises</a></header><main><h1>Teach one idea in five minutes.</h1><p>Give your audience a problem to solve before recommending a workbook. Pick a free activity below. You can teach it without joining an affiliate program.</p>
 <nav><a href="../teaching-kit/">Get the free PDFs →</a><a href="#referrals">How referrals work</a></nav>
 <article><small>01 / PLAN YOUR LESSON</small><h2>Choose a topic and format</h2>
-<div class="cols"><label>Lesson<select id="topic"><option>QA · Ticket limits</option><option>Excel · Invoice matching</option><option>QA · Shipping fees</option><option>QA · Timed interview</option><option>QA · Boundary generator</option><option>QA · 10 interview questions</option></select></label>
+<div class="cols"><label>Lesson<select id="topic"><option>QA · Ticket limits</option><option>Excel · Invoice matching</option><option>QA · Shipping fees</option><option>QA · Timed interview</option><option>QA · Boundary generator</option><option>QA · 10 interview questions</option><option>Excel · Compare ID lists</option><option>QA · Pagination</option></select></label>
 <label>Format<select id="format"><option>Newsletter</option><option>Short video script</option><option>Classroom prompt</option></select></label></div>
 <p id="goal"></p><a id="preview" href="../boundary-value-testing/">Try this exercise →</a></article>
 <article><small>02 / SHARE THE FREE EXERCISE</small><h2>Make the invitation your own</h2><p>Changing either selection replaces the draft. Copy any edits first.</p><label>Editable English text<textarea id="draft"></textarea></label><nav><button id="copy">Copy text</button><button id="save">Save as text</button></nav><output id="msg" aria-live="polite"></output></article>
@@ -23,10 +23,12 @@ const topics=[
 ['shipping-fee-test','Shipping is free at $50 after discounts. A $55 cart gets $5 off. What changes if the discount increases by one cent?','Identify which amount controls the shipping decision.'],
 ['qa-interview','A PDF upload allows up to 5,000,000 bytes inclusive. Which sizes would you test, and why?','Practice explaining a test design out loud in 90 seconds.'],
 ['boundary-test-generator','The allowed range is 3 to 4. Why do six boundary checks give only four different inputs?','Generate the cases and compare the positions in the CSV.'],
-['qa-interview-practice','A report has 101 records and shows 20 per page. How would you check that nothing went missing?','Try ten manual QA interview prompts and review any points you missed.']]
+['qa-interview-practice','A report has 101 records and shows 20 per page. How would you check that nothing went missing?','Try ten manual QA interview prompts and review any points you missed.'],
+['compare-two-lists','Two exports have five rows each. How can an ID be missing from one list and repeated in the other?','Compare ID counts and export the exceptions.'],
+['pagination-testing','The report shows 101 rows across six pages. Is that enough evidence that all 101 records are present?','Inspect four reports for missing or repeated IDs.']]
 function fill(){const i=el('topic').selectedIndex,j=el('format').selectedIndex,[path,q,goal]=topics[i],link=new URL('../'+path+'/',location.href).href
 el('preview').href=link;el('goal').textContent=goal
-el('kit').textContent=i===1?'Look for “Excel Reconciliation Kit: Compare Two Lists” in the portal.':'Look for “Software Testing: From Rules to Test Cases” in the portal.'
+el('kit').textContent=(i===1||i===6)?'Look for “Excel Reconciliation Kit: Compare Two Lists” in the portal.':'Look for “Software Testing: From Rules to Test Cases” in the portal.'
 el('draft').value=[q+'\n\nTry this free exercise before you read the explanation. '+goal,'[Show the question] '+q+'\n[Pause for a prediction]\n[Show the exercise] Try it yourself using the free link below.','Work in pairs. '+q+'\nWrite your prediction, compare it with your partner’s and check it using this activity.'][j]+'\n'+link;el('msg').textContent=''}
 el('topic').onchange=el('format').onchange=fill;fill()
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('draft').value);el('msg').textContent='Copied.'}catch{el('draft').select();el('msg').textContent='Use Copy to save the selected text.'}}
