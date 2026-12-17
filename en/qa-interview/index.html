@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA Interview Practice: Boundary Value Testing With a File Limit | Work Lab</title>
+<meta name="description" content="Try a 90-second manual QA interview question. Explain your test cases, compare a model answer and score your reasoning. Free, no sign-up.">
+<link rel="canonical" href="https://takayuki-suda.github.io/worklab/en/qa-interview/">
+<style>
+*{box-sizing:border-box}body{background:#f6f6ef;color:#103538;font:17px/1.55 system-ui;margin:auto;padding:22px;max-width:800px;overflow-wrap:anywhere}header,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}header{border-bottom:1px solid #9ab6ae;padding-bottom:16px}a{font-weight:650;color:#00604e}h1,h2{letter-spacing:-.035em;line-height:1.1}h1{font-size:clamp(36px,6vw,58px)}section,details{background:white;padding:20px;margin:18px 0;border:1px solid #c2d6ce;border-radius:16px}section:first-of-type{background:#113a40;color:white}button{font:inherit;font-weight:700;background:#c8f4c7;color:#113a40;border:1px solid #7fbf96;padding:11px 16px;border-radius:10px;cursor:pointer}label,summary{display:block;cursor:pointer;padding:10px 0}summary{display:list-item;font-weight:bold}input{height:20px;width:20px;vertical-align:middle;margin-right:8px}output{font-weight:bold;font-variant-numeric:tabular-nums}#clock{font-size:30px}footer{margin-top:35px;font-size:14px}li{margin-bottom:10px}@media(max-width:410px){body{padding:12px}section,details{padding:14px}}@media print{nav,footer,button{display:none}}
+</style></head><body>
+<header><b>WORK LAB / QA INTERVIEW</b><a href="../">Free exercises</a></header>
+<main><h1>Would you test exactly 5 MB?</h1>
+<p>Practice a manual testing interview out loud. You have 90 seconds to explain your choices. The timer is optional. No microphone or account is needed.</p>
+<section><strong>THE INTERVIEW QUESTION</strong><p>A form accepts a valid PDF if its size is between <b>1 and 5,000,000 bytes, inclusive</b>. The size check runs before the PDF format check. You can test the size check separately with integer byte counts.</p><p>Which sizes would you try? What should happen? How would you report a failure at the maximum?</p>
+<nav><output id="clock" role="timer" aria-label="Time remaining">01:30</output><button id="start">Start timer</button><button id="reset">Reset timer</button></nav><div role="status" id="notice"></div></section>
+<details><summary>Compare your answer with a candidate’s response</summary>
+<p>“I’d isolate the size check. At the lower boundary, 0 should fail, while 1 and 2 should pass. At the upper boundary, 4,999,999 and 5,000,000 should pass. 5,000,001 should fail.”</p>
+<p>“For a separate end-to-end test, I’d use a valid PDF exactly 5,000,000 bytes long. If the form rejects it, I’d record the file size, steps, expected acceptance and actual error message. I’d check which validation failed before blaming the comparison.”</p>
+<p><b>Why this works</b> — A strict upper bound would give the expected results on either side of the maximum and fail only at the maximum. A one-byte size input is useful in isolation, even though it cannot be a valid PDF.</p></details>
+<section><h2>Score your explanation</h2><p>Tick only the points you covered before reading the answer.</p>
+<label><input type="checkbox">I gave expected results for 0, 1 and 2 bytes.</label>
+<label><input type="checkbox">I tested just below, at and just above the maximum.</label>
+<label><input type="checkbox">I separated the size check from PDF validation.</label>
+<label><input type="checkbox">I described the evidence I would put in a bug report.</label>
+<output id="score" aria-live="polite">0 of 4 points covered</output><p><button id="retry">Clear score</button></p></section>
+<details><summary>Interviewer follow-up · What if the rule just says “5 MB”?</summary><p>Ask for an exact byte count and whether equality is allowed. Five decimal megabytes equal 5,000,000 bytes. Five mebibytes equal 5 × 1,024 × 1,024 = 5,242,880 bytes. A rounded file label alone cannot tell you which boundary you tested.</p></details>
+<h2>Try the same technique on a booking form</h2>
+<p><a href="../boundary-value-testing/">Predict eight results and check your answers →</a></p>
+<p>Teaching a group? <a href="../teaching-kit/">Get free printable exercises</a> or <a href="../#partners">view instructor and affiliate resources</a>.</p>
+</main><footer>Takayuki Suda · Fictional interview exercise created with AI assistance · <a href="/worklab/about/">About</a></footer>
+<script>
+const get=id=>document.getElementById(id),boxes=[...document.querySelectorAll('input')];let interval=null,end
+function stop(){clearInterval(interval);interval=null;get('start').disabled=false}
+function tick(){let s=Math.max(0,Math.ceil((end-Date.now())/1000));get('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(!s){stop();get('notice').textContent='Time is up. Compare your answer when ready.'}}
+get('start').onclick=()=>{if(interval!==null)return;get('start').disabled=true;get('notice').textContent='';end=Date.now()+90000;interval=setInterval(tick,250);tick()}
+get('reset').onclick=()=>{stop();get('clock').textContent='01:30';get('notice').textContent=''}
+function score(){get('score').textContent=boxes.filter(x=>x.checked).length+' of 4 points covered'}
+boxes.forEach(x=>x.onchange=score);score();get('retry').onclick=()=>{boxes.forEach(x=>x.checked=false);score()}
+</script></body></html>
