@@ -26,16 +26,16 @@
 <p>Change R3 in List B to R4. C4 flags the missing R3, and F2 flags the new R4. Restore R3 and try duplicating an ID.</p><small>Formulas use English function names and comma separators. Adjust separators for your Excel locale.</small></section>
 <section id="duplicate-id">
 <h2>Would you sign off on R1?</h2>
-<p>Keep List A. In a new export, each invoice ID should appear exactly once. List B still totals $150, and the first R1 matches List A. Can you close that invoice?</p>
-<table aria-label="New List B"><thead><tr><th>ID</th><th>Amount</th></tr></thead><tbody><tr><td>R1</td><td>$36</td></tr><tr><td>R2</td><td>$50</td></tr><tr><td>R3</td><td>$60</td></tr><tr><td>R1</td><td>$4</td></tr></tbody><tfoot><tr><th>Total</th><th>$150</th></tr></tfoot></table>
+<p>Keep List A. In a new export, each invoice ID should appear exactly once. Use List C below instead of List B. List C totals $150, and the first R1 matches List A. Can you close that invoice?</p>
+<table aria-label="List C"><caption>List C · New export</caption><thead><tr><th>ID</th><th>Amount</th></tr></thead><tbody><tr><td>R1</td><td>$36</td></tr><tr><td>R2</td><td>$50</td></tr><tr><td>R3</td><td>$60</td></tr><tr><td>R1</td><td>$4</td></tr></tbody><tfoot><tr><th>Total</th><th>$150</th></tr></tfoot></table>
 <details style="margin-bottom:0"><summary>Reveal the trap and try the Excel check</summary>
-<p><strong>Keep R1 open.</strong> A lookup that stops at the first match returns $36. The last row puts another $4 under the same ID. Check the source invoice before combining or deleting either entry.</p>
+<p><strong>Keep R1 open.</strong> A lookup that stops at the first match returns $36. The last row puts another $4 under the same ID. Check the source invoice before combining or deleting either entry.</p><p><strong>Check R2 as well.</strong> List C shows $50 against $54 in List A. That $4 shortfall offsets the extra $4 under R1. R3 matches at $60. Equal totals hide both issues.</p>
 <p>On a fresh sheet, enter the four IDs in D2:D5. In F2, count how often the first ID appears.</p>
 <code>=COUNTIF($D$2:$D$5,D2)</code>
 <p>Fill down to F5. You should see <strong>2, 1, 1, 2</strong>. Both rows marked 2 need review. The earlier three-row range would miss the last R1.</p></details>
 </section>
 <p class="eyebrow">More practice on Whop</p><div class="kits">
-<article><h2>Four free exercises</h2>Meeting notes, Excel checks, test design and bug reports.<p>Join free and open Content. No purchase required.</p><a class="btn" href="https://whop.com/math-the-japanese-way/meeting-notes-to-weekly-update-free-ai-prompt/?utm_source=worklab&amp;utm_medium=referral&amp;utm_campaign=invoice_quiz&amp;utm_content=free">Get the exercises</a></article>
+<article><h2>Four free exercises</h2>Meeting notes, Excel checks, test design and bug reports.<p>Requires a free Whop account. Join and open Content. No purchase required.</p><a class="btn" href="https://whop.com/math-the-japanese-way/meeting-notes-to-weekly-update-free-ai-prompt/?utm_source=worklab&amp;utm_medium=referral&amp;utm_campaign=invoice_quiz&amp;utm_content=free">Get the exercises</a></article>
 <article><h2>Excel kit · $12 once</h2>Can you find all 33 issues across two 500-row lists? Look for duplicate IDs, missing IDs and changed amounts.<p>Check your work with the answer key and illustrated guide. The blank desktop Excel workbook takes up to 500 rows per list.</p><a class="btn" href="https://whop.com/math-the-japanese-way/excel-reconciliation-kit-compare-two-lists/?utm_source=worklab&amp;utm_medium=referral&amp;utm_campaign=invoice_quiz&amp;utm_content=excel">View the Excel kit on Whop</a></article></div>
 <small>These are my own products. The quiz runs in your browser. No files are uploaded.</small><p><a href="../boundary-value-testing/">Try another free challenge · Test a ticket booking form</a></p><p><a href="/worklab/en/">All free exercises</a> · <a href="/worklab/en/#partners">Instructor &amp; affiliate resources</a></p></main>
 <footer>Takayuki Suda · Created with AI assistance <a href="/worklab/about/">About / 運営者</a></footer>
