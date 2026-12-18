@@ -43,7 +43,24 @@ select{padding:9px;font:inherit;border-radius:6px;background:white;color:inherit
 <p>Seven seats are enough to remove the shortage. For the last two tests, changing just one seat should flip the result. If both fail, record the seat count in your bug report so another tester can reproduce the failure.</p>
 </details>
 </section>
-<section><p class="eyebrow" style="margin:0 0 10px">Optional paid workbook</p><h2>Design your own tests from a full form specification</h2><p>Try the same method on an application form. Write your tests in the blank Excel workbook, then compare them with 24 worked cases. The kit teaches manual test design. It won’t run tests on your application.</p><a class="btn" href="https://whop.com/math-the-japanese-way/software-testing-from-rules-to-test-cases/?utm_source=worklab&amp;utm_medium=referral&amp;utm_campaign=qa_boundary">View the QA kit on Whop · US$12 once</a><p><small>My own product · Download Testing.zip from Files after purchase.</small></p></section>
+<section id="rule-change">
+<h2>4. The limit just changed. Which tests need new answers?</h2>
+<p>The venue raises the maximum from 6 to <strong>8 tickets</strong>. The seat rule stays the same. Each test starts with a fresh seat count. Which two expected results change?</p>
+<p><a download="ticket-rule-change.csv" href="data:text/csv;charset=utf-8,Case%2CTickets%2CSeats%20left%2COld%20result%2CNew%20result%2CReason%0D%0AT1%2C6%2C10%2CAccept%2C%2C%0D%0AT2%2C7%2C10%2CReject%2C%2C%0D%0AT3%2C7%2C6%2CReject%2C%2C%0D%0AT4%2C8%2C10%2CReject%2C%2C%0D%0AT5%2C9%2C10%2CReject%2C%2C%0D%0A">Download the five cases (CSV)</a> and fill in “New result” and “Reason”, or try them here.</p>
+<table><caption>Expected results under the old rule</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Tickets</th><th scope="col">Seats left</th><th scope="col">Old result</th></tr></thead>
+<tbody><tr><th scope="row">T1</th><td>6</td><td>10</td><td>Accept</td></tr>
+<tr><th scope="row">T2</th><td>7</td><td>10</td><td>Reject</td></tr>
+<tr><th scope="row">T3</th><td>7</td><td>6</td><td>Reject</td></tr>
+<tr><th scope="row">T4</th><td>8</td><td>10</td><td>Reject</td></tr>
+<tr><th scope="row">T5</th><td>9</td><td>10</td><td>Reject</td></tr></tbody></table>
+<details><summary>Check your changes and trace each result to a rule</summary>
+<p><strong>T2 and T4 switch to Accept.</strong> Both requests now fit the ticket limit and have enough seats.</p>
+<p><strong>T3 still fails, but the reason changes.</strong> Seven tickets used to break both rules. Now only the seat shortage blocks the booking. If your test checks an error message, ask what it should say when only the seat rule fails.</p>
+<p>T1 still passes. T5 still fails because 9 exceeds the new maximum. Keep T2, T4 and T5 together to test 7, 8 and 9 with seats to spare.</p>
+</details>
+</section>
+<section><p class="eyebrow" style="margin:0 0 10px">Optional paid workbook</p><h2>Design your own tests from a full form specification</h2><p>Use the coverage sheet to link each test to the application form rule it checks. Write your tests in the blank Excel workbook, then compare them with 24 worked cases. The kit teaches manual test design. It won’t run tests on your application.</p><a class="btn" href="https://whop.com/math-the-japanese-way/software-testing-from-rules-to-test-cases/?utm_source=worklab&amp;utm_medium=referral&amp;utm_campaign=qa_boundary">View the QA kit on Whop · US$12 once</a><p><small>My own product · Download Testing.zip from Files after purchase.</small></p></section>
 
 <a href="../compare-excel-lists/">Next free challenge · Which invoices changed?</a><p><a href="/worklab/en/">All free exercises</a> · <a href="/worklab/en/#partners">Instructor &amp; affiliate resources</a></p></main>
 <footer>Takayuki Suda · Created with AI assistance <a href="/worklab/about/">About / 運営者</a></footer>
