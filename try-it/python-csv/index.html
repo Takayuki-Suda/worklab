@@ -1,0 +1,62 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PythonでCSVを照合する｜同額でも残る4つの差異｜仕事の小実験室</title><meta name="description" content="Python標準ライブラリだけで売上と入金の違いを確認。架空CSV2点・実行コード・テスト付き。"><style>body{margin:0 auto;max-width:740px;padding:32px 6%;font:17px/1.9 system-ui,sans-serif;color:#173744;background:#fcfbf6}a{color:#006456;font-weight:bold}h1{font-size:clamp(26px,5vw,38px);line-height:1.45}h2{margin-top:2em;font-size:23px}table{border-collapse:collapse;width:100%}th,td{padding:6px;border-bottom:1px solid #bad4ce}pre,th{color:white;background:#163943}pre{padding:16px;overflow:auto;font-size:14px}footer{margin-top:40px;border-top:1px solid;padding:16px 0}.download{display:block;padding:15px;background:#066455;color:white;text-align:center;border-radius:8px}</style><main><a href="/worklab/">仕事の小実験室</a>　/　Python 実習<h1
+id="pythonでcsvを照合する売上も入金も35900円なのに確認が4件残る理由">PythonでCSVを照合する｜売上も入金も35,900円なのに、確認が4件残る理由</h1>
+<p>売上4件、入金4件。どちらも35,900円。ここで経理の担当者に「一致しました」と返してよいでしょうか。</p>
+<p>今回のルールは、一つの注文につき入金は1回、金額は円単位の非負整数です。架空の2ファイルを比べてみます。</p>
+<table>
+<thead>
+<tr class="header">
+<th>注文番号</th>
+<th style="text-align: right;">売上</th>
+<th style="text-align: right;">入金</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>001</td>
+<td style="text-align: right;">12,000</td>
+<td style="text-align: right;">12,000</td>
+</tr>
+<tr class="even">
+<td>002</td>
+<td style="text-align: right;">8,000</td>
+<td style="text-align: right;">15,000</td>
+</tr>
+<tr class="odd">
+<td>003</td>
+<td style="text-align: right;">15,000</td>
+<td style="text-align: right;">8,000</td>
+</tr>
+<tr class="even">
+<td>004</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">記録なし</td>
+</tr>
+<tr class="odd">
+<td>005</td>
+<td style="text-align: right;">記録なし</td>
+<td style="text-align: right;">900</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="片方だけにある行を見落とさない">片方だけにある行を見落とさない</h2>
+<p>売上だけを上から読むと、005にたどり着きません。両方にある番号だけに絞ると、004も消えます。そこで辞書のキーを集合として扱い、和集合を取ります。</p>
+<pre class="python"><code>for key in sorted(a.keys() | b.keys()):
+    if key not in a:
+        yield key, &quot;入金のみ&quot;
+    elif key not in b:
+        yield key, &quot;売上のみ&quot;
+    elif b[key] != a[key]:
+        yield key, f&quot;差額 {b[key]-a[key]:+d}円&quot;</code></pre>
+<p>金額が0円でも記録は存在します。そこで金額の真偽ではなく、番号が辞書にあるかを調べます。番号は文字列として読み、001と1を勝手に同じ扱いにしません。辞書に入れる前に重複を検出するのも大切です。後から来た値で前の金額が消えてしまうからです。</p>
+<h2 id="自分のpcで試す">自分のPCで試す</h2><a class="download" download="CSV-Practice.zip" href="data:application/zip;base64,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">練習用CSV・コード・解答を保存（ZIP）</a>
+<p>Python
+3.9以上を用意し、添付のファイルを同じフォルダーに展開します。フォルダーでターミナルを開き、次の順に実行してください。Windowsでpythonが使えない場合はpyに置き換えます。追加ライブラリは不要です。</p>
+<pre><code>python compare.py
+python test_compare.py</code></pre>
+<p>002はプラス7,000円、003はマイナス7,000円で、差は相殺されます。さらに004と005は同じ900円でも別の番号です。金額の修正を始める前に、入金記録の参照先を確認してください。</p>
+<h2 id="1行だけ変える実験">1行だけ変える実験</h2>
+<p>練習用コピーのpaid.csvをテキストエディターで開き、005を004に変えます。合計は変わらず、要確認は2件に減ります。次に004を001にすると、番号が重複し処理は止まります。</p>
+<p>分割入金や返金のある業務では、この一対一の前提が崩れます。何を1件と数えるか決めてから設計してください。演習には実データを使わないでください。</p>
+<p>須田 貴之｜仕事の小実験室</p>
+</main><footer><a href="/worklab/try-it/#q7512689">無料ミニ演習で照合の考え方を試す →</a></footer></html>
