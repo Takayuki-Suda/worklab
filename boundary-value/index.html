@@ -1,0 +1,76 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>境界値分析の練習問題｜「3,000円以上」のクーポン、どの金額を試す？｜仕事の小実験室</title><meta name="description" content="同値分割と境界値分析を、割引クーポンの例で1問だけ体験。試す金額を3つ選ぶと、不具合を見つけられたかがその場でわかります。テストケース表のCSVと不具合報告の見本つき。登録不要。"><link rel="canonical" href="https://takayuki-suda.github.io/worklab/boundary-value/"><meta property="og:title" content="境界値分析の練習問題｜「3,000円以上」のクーポン、どの金額を試す？"><meta property="og:description" content="試す金額を3つ選ぶと、不具合を見つけられたかがその場でわかります。同値分割・境界値分析の無料演習。"><meta property="og:type" content="article"><meta property="og:url" content="https://takayuki-suda.github.io/worklab/boundary-value/"><link rel="icon" href="/worklab/mark.svg"><style>
+*{box-sizing:border-box}body{background:#f4f6fb;color:#142947;font:16px/1.75 system-ui,sans-serif;margin:0}main{width:min(94%,860px);margin:auto}nav,footer{display:flex;justify-content:space-between;padding:22px 0;flex-wrap:wrap;gap:8px}a{color:#2441b9;text-underline-offset:4px}h1{font-size:clamp(27px,5vw,42px);letter-spacing:-.03em;line-height:1.35;margin:10px 0}h2{font-size:21px;margin-top:0;line-height:1.45}small{color:#405379;font-weight:700}section,details{background:white;padding:clamp(14px,3vw,26px);border:1px solid #d9dfeb;border-radius:18px;margin:16px 0}summary{cursor:pointer;font-weight:700;color:#263fc2}.spec{background:#142947;color:white;border-radius:12px;padding:14px 18px;font-weight:700}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:14px 0}.choices label{display:flex;gap:8px;align-items:center;justify-content:center;padding:11px;border:1px solid #a0adc6;border-radius:10px;background:white;cursor:pointer;font-weight:700;font-variant-numeric:tabular-nums}.choices label:has(:checked){background:#e7eeff;border-color:#263fc2}.choices input{width:18px;height:18px;accent-color:#263fc2}button,.btn{cursor:pointer;font:inherit;border-radius:9px;padding:10px 16px;display:inline-block;background:#263fc2;border:1px solid #263fc2;color:white;text-decoration:none;font-weight:bold}button:disabled{opacity:.45;cursor:default}button.sub{background:white;color:#163965;border-color:#a0adc6;font-weight:normal}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}th,td{padding:8px 7px;text-align:left;border-bottom:1px solid #e0e5ef}th{background:#eff3ff}td.n,th.n{text-align:right}tr.ng{background:#fff0e6}.ok{color:#006443;font-weight:bold}.bad{color:#b23a0e;font-weight:bold}#result:not(:empty){margin-top:14px}#verdict{border-left:5px solid #263fc2;padding:10px 14px;background:#f1f3ff;font-weight:700}#verdict.found{border-color:#0a7a55;background:#e7f8f0}#verdict.miss{border-color:#cc5534;background:#fff2ea}code{background:#eef2f7;padding:1px 6px;border-radius:5px}ol li,ul li{margin-bottom:6px}.cta{padding:1rem 1.2rem;margin:1rem 0;border-left:4px solid #314bec;background:#f1f3ff;border-radius:0 12px 12px 0}.cta p{margin:.4rem 0}@media(max-width:570px){table{white-space:normal;font-size:14px}th,td{padding:7px 5px}}
+</style></head><body><main><nav><a href="../">← 仕事の小実験室</a><a href="#cases">テストケース表へ</a></nav>
+<small>須田貴之　／　ソフトウェアテスト・テスト設計</small>
+<h1>「3,000円以上」のクーポン。<br>試せるのが3回だけなら、どの金額？</h1>
+<p>5,000円で試してクーポンが使えたら、安心してしまいがちです。でも、プログラムが「3,000円<b>以上</b>」ではなく「3,000円を<b>超える</b>」と判定していても、5,000円では違いが出ません。試す金額を3つ選んで、架空のプログラムを動かしてみてください。</p>
+
+<section id="try"><small>1問・登録不要</small><h2>1. 試す金額を3つ選ぶ</h2>
+<p class="spec">仕様：カートの合計金額が 3,000円以上 のとき、300円引きクーポンが使える。</p>
+<p>ほかの条件（有効期限・対象商品など）はすべて満たしているものとします。</p>
+<form id="quiz"><div class="choices" id="choices"></div>
+<button id="run" disabled>この3つでテストする</button> <button type="reset" class="sub">選び直す</button>
+<p id="count" role="status">あと3つ選んでください。</p></form>
+<div id="result" aria-live="polite"></div>
+<noscript><p>JavaScriptが動かない場合は、下の「答えと解説」を開いてください。</p></noscript></section>
+
+<details id="answer"><summary>答えと解説（選んでから開くのがおすすめ）</summary>
+<h2>同値分割：結果が同じになる金額をまとめる</h2>
+<p>この仕様では、金額は「使えない（3,000円未満）」と「使える（3,000円以上）」の2つのグループに分かれます。同じグループの金額は、どれを試しても同じ結果になるはずです。そこで、各グループから代表を1つずつ選びます（例：1,000円と5,000円）。これが<b>同値分割</b>です。</p>
+<p>ただし、代表値だけでは境目のまちがいは見つかりません。1,000円と5,000円は、<code>合計 &gt;= 3000</code>（正しい）でも <code>合計 &gt; 3000</code>（まちがい）でも同じ結果になるからです。</p>
+<h2>境界値分析：境目のすぐ両側を試す</h2>
+<p>まちがいは境目で起きやすいので、<b>境目の直前・ちょうど・直後</b>（2,999円・3,000円・3,001円）を試します。これが<b>境界値分析</b>です。今回のプログラムの不具合は、<b>3,000円</b>を試したときだけ見つかります。</p>
+<div class="scroll"><table><thead><tr><th>プログラムの書き方</th><th class="n">2,999円</th><th class="n">3,000円</th><th class="n">3,001円</th><th class="n">5,000円</th></tr></thead><tbody>
+<tr><td><code>合計 &gt;= 3000</code>（正しい）</td><td class="n">使えない</td><td class="n">使える</td><td class="n">使える</td><td class="n">使える</td></tr>
+<tr class="ng"><td><code>合計 &gt; 3000</code>（まちがい）</td><td class="n">使えない</td><td class="n bad">使えない</td><td class="n">使える</td><td class="n">使える</td></tr>
+<tr class="ng"><td><code>合計 &gt;= 2999</code>（まちがい）</td><td class="n bad">使える</td><td class="n">使える</td><td class="n">使える</td><td class="n">使える</td></tr>
+</tbody></table></div>
+<p>3行目のように境目が1円ずれた書き方は、2,999円で見つかります。<b>2,999円と3,000円</b>の両方を入れておくと、どちら向きのずれにも気づけます。</p>
+</details>
+
+<section id="cases"><small>そのまま使える見本</small><h2>2. テストケース表を作る</h2>
+<p>試す前に、<b>入力</b>と<b>期待結果</b>を別々の欄に書いておきます。実際の動きに引っぱられずに、どこで食い違ったかを説明できるからです。</p>
+<div class="scroll"><table><thead><tr><th>ID</th><th>観点</th><th class="n">合計金額</th><th>期待結果</th><th>実際の結果</th></tr></thead><tbody id="caseRows"></tbody></table></div>
+<p><a class="btn" id="csv" href="#" download="coupon-boundary-tests.csv">テストケース表をCSVで保存</a></p>
+<p>仕様に書いていないことは、合否をつけずに<b>質問</b>として残します。たとえば「合計は割引前の金額か」「送料を含むか」「1円未満の端数はあるか」です。</p></section>
+
+<section id="report"><small>見つけたあとに</small><h2>3. 不具合報告の見本</h2>
+<p><b>題名：</b>合計がちょうど3,000円のとき、300円引きクーポンが使えない</p>
+<ol><li><b>前提：</b>有効期限内のクーポンを持っている。カートは空。</li>
+<li><b>手順：</b>1,000円の商品を3つカートに入れ、合計3,000円にしてクーポンを適用する。</li>
+<li><b>期待結果：</b>仕様「3,000円以上で使える」により、300円引きになる。</li>
+<li><b>実際の結果：</b>「この金額では使えません」と表示され、割引されない。</li>
+<li><b>補足：</b>2,999円は使えない（期待どおり）、3,001円は使える（期待どおり）。</li></ol>
+<p>補足に<b>境目の両側の結果</b>を書いておくと、直す人が「3,000ちょうどの判定だけがおかしい」とすぐに絞りこめます。原因（<code>&gt;</code> と <code>&gt;=</code> の取り違えなど）は推測にとどめ、決めつけないのがコツです。</p></section>
+
+<aside class="cta" aria-label="動画講座"><b>割引の上限・端数の切り捨て・有効期限の境目まで、動画で練習するなら</b>
+<p><a id="udemy" href="https://www.udemy.com/course/software-testing-coupon-boundary-values/?referralCode=5C1AEBABCEADFBF0F9E6&amp;couponCode=TESTCASE-FREE100" target="_blank" rel="noopener">ソフトウェアテスト入門｜境界値分析・同値分割でテストケースを作る（Udemy・約34分）→</a></p>
+<p id="couponNote" style="font-size:.9em;color:#4a5b6b">このリンクから先着100名まで無料で受講できます（2027年1月20日まで）。</p>
+<p style="font-size:.85em;color:#4a5b6b">講師は、このサイトの運営者（須田貴之）です。台本と図の制作には生成AIを使い、ナレーションは合成音声です。</p></aside>
+<p><a href="/worklab/try-it/#q7512693">別の1問：残り1席に2人が同時に申し込んだら →</a><br><a href="/worklab/qa-design/">予約フォームのテスト設計12例と、自動化の工数試算 →</a><br><a href="/worklab/en/boundary-value-testing/" lang="en" hreflang="en">English version of a similar exercise →</a></p>
+<footer>© 須田貴之　生成AIの支援を受けて作成　<a href="../about/">運営者情報</a></footer></main>
+<script>
+const $=id=>document.getElementById(id);
+// 架空のプログラム：わざと「以上」を「超える」と書きまちがえている
+const buggy=x=>x>3000, spec=x=>x>=3000;
+const amounts=[1000,2999,3000,3001,5000,10000];
+const yen=n=>n.toLocaleString('ja-JP')+'円', word=b=>b?'使える':'使えない';
+$('choices').innerHTML=amounts.map(a=>'<label><input type="checkbox" value="'+a+'">'+yen(a)+'</label>').join('');
+const boxes=[...document.querySelectorAll('#choices input')];
+function picked(){return boxes.filter(b=>b.checked).map(b=>+b.value)}
+function update(){const n=picked().length;boxes.forEach(b=>b.disabled=!b.checked&&n>=3);$('run').disabled=n!==3;$('count').textContent=n<3?'あと'+(3-n)+'つ選んでください。':'3つ選びました。テストしてみましょう。';$('result').innerHTML=''}
+$('choices').onchange=update;
+$('quiz').onreset=()=>setTimeout(update,0);
+$('quiz').onsubmit=e=>{e.preventDefault();const p=picked().sort((a,b)=>a-b);let found=false;
+const rows=p.map(a=>{const ex=spec(a),ac=buggy(a),ng=ex!==ac;if(ng)found=true;return '<tr'+(ng?' class="ng"':'')+'><td class="n">'+yen(a)+'</td><td>'+word(ex)+'</td><td>'+word(ac)+'</td><td class="'+(ng?'bad':'ok')+'">'+(ng?'不一致':'一致')+'</td></tr>'}).join('');
+const msg=found?'不具合を見つけました。3,000円ちょうどで、仕様は「使える」なのにプログラムは「使えない」と判定しています。「以上」を「超える」と書きまちがえたときに起きる不具合です。':'3つとも期待どおりでした。ところが、このプログラムには不具合が1つあります。'+(p.includes(2999)||p.includes(3001)?'境目のそばまで来ていますが、あと1つの金額が足りません。':'どの金額なら見つかるか、もう一度考えてみてください。')+'（答えは下の「答えと解説」）';
+$('result').innerHTML='<div class="scroll"><table><thead><tr><th class="n">合計金額</th><th>期待結果（仕様）</th><th>実際の結果</th><th>判定</th></tr></thead><tbody>'+rows+'</tbody></table></div><p id="verdict" class="'+(found?'found':'miss')+'">'+msg+'</p>';
+$('verdict').scrollIntoView({behavior:'smooth',block:'nearest'})};
+// テストケース表
+const cases=[['T1','使えないグループの代表',1000,'使えない'],['T2','境目の直前',2999,'使えない'],['T3','境目ちょうど',3000,'使える'],['T4','境目の直後',3001,'使える'],['T5','使えるグループの代表',5000,'使える'],['Q1','仕様に書いていない：合計は割引前？送料を含む？','—','質問して確認']];
+$('caseRows').innerHTML=cases.map(c=>'<tr><td>'+c[0]+'</td><td>'+c[1]+'</td><td class="n">'+(typeof c[2]==='number'?yen(c[2]):c[2])+'</td><td>'+c[3]+'</td><td></td></tr>').join('');
+const csv=[['ID','観点','合計金額','期待結果','実際の結果','判定'],...cases.map(c=>[c[0],c[1],String(c[2]),c[3],'',''])].map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n');
+$('csv').href='data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+csv);
+// 無料クーポンは2027年1月20日まで。過ぎたらクーポンなしの紹介リンクにする
+if(new Date()>=new Date('2027-01-20T00:00:00+09:00')){const a=$('udemy');a.href=a.href.replace(/&couponCode=[A-Z0-9-]+/,'');$('couponNote').remove()}
+</script></body></html>
