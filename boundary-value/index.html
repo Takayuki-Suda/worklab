@@ -1,11 +1,11 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>境界値分析の練習問題｜「3,000円以上」のクーポン、どの金額を試す？｜仕事の小実験室</title><meta name="description" content="同値分割と境界値分析を、割引クーポンの例で1問だけ体験。試す金額を3つ選ぶと、不具合を見つけられたかがその場でわかります。テストケース表のCSVと不具合報告の見本つき。登録不要。"><link rel="canonical" href="https://takayuki-suda.github.io/worklab/boundary-value/"><meta property="og:title" content="境界値分析の練習問題｜「3,000円以上」のクーポン、どの金額を試す？"><meta property="og:description" content="試す金額を3つ選ぶと、不具合を見つけられたかがその場でわかります。同値分割・境界値分析の無料演習。"><meta property="og:type" content="article"><meta property="og:url" content="https://takayuki-suda.github.io/worklab/boundary-value/"><meta property="og:image" content="https://takayuki-suda.github.io/worklab/img/og-boundary-value.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/worklab/mark.svg"><style>
-*{box-sizing:border-box}body{background:#f4f6fb;color:#142947;font:16px/1.75 system-ui,sans-serif;margin:0}main{width:min(94%,860px);margin:auto}nav,footer{display:flex;justify-content:space-between;padding:22px 0;flex-wrap:wrap;gap:8px}a{color:#2441b9;text-underline-offset:4px}h1{font-size:clamp(27px,5vw,42px);letter-spacing:-.03em;line-height:1.35;margin:10px 0}h2{font-size:21px;margin-top:0;line-height:1.45}small{color:#405379;font-weight:700}section,details{background:white;padding:clamp(14px,3vw,26px);border:1px solid #d9dfeb;border-radius:18px;margin:16px 0}summary{cursor:pointer;font-weight:700;color:#263fc2}.spec{background:#142947;color:white;border-radius:12px;padding:14px 18px;font-weight:700}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:14px 0}.choices label{display:flex;gap:8px;align-items:center;justify-content:center;padding:11px;border:1px solid #a0adc6;border-radius:10px;background:white;cursor:pointer;font-weight:700;font-variant-numeric:tabular-nums}.choices label:has(:checked){background:#e7eeff;border-color:#263fc2}.choices input{width:18px;height:18px;accent-color:#263fc2}button,.btn{cursor:pointer;font:inherit;border-radius:9px;padding:10px 16px;display:inline-block;background:#263fc2;border:1px solid #263fc2;color:white;text-decoration:none;font-weight:bold}button:disabled{opacity:.45;cursor:default}button.sub{background:white;color:#163965;border-color:#a0adc6;font-weight:normal}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}th,td{padding:8px 7px;text-align:left;border-bottom:1px solid #e0e5ef}th{background:#eff3ff}td.n,th.n{text-align:right}tr.ng{background:#fff0e6}.ok{color:#006443;font-weight:bold}.bad{color:#b23a0e;font-weight:bold}#result:not(:empty){margin-top:14px}#verdict{border-left:5px solid #263fc2;padding:10px 14px;background:#f1f3ff;font-weight:700}#verdict.found{border-color:#0a7a55;background:#e7f8f0}#verdict.miss{border-color:#cc5534;background:#fff2ea}code{background:#eef2f7;padding:1px 6px;border-radius:5px}ol li,ul li{margin-bottom:6px}.cta{padding:1rem 1.2rem;margin:1rem 0;border-left:4px solid #314bec;background:#f1f3ff;border-radius:0 12px 12px 0}.cta p{margin:.4rem 0}@media(max-width:570px){table{white-space:normal;font-size:14px}th,td{padding:7px 5px}}
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>境界値分析の練習問題｜「3,000円以上」のクーポン、どの金額を試す？｜仕事の小実験室</title><meta name="description" content="同値分割と境界値分析を、割引クーポンの例で3問体験（以上・未満、端数の切り捨て、期限の日時）。試す金額を3つ選ぶと、不具合を見つけられたかがその場でわかります。テストケース表のCSVと不具合報告の見本つき。登録不要。"><link rel="canonical" href="https://takayuki-suda.github.io/worklab/boundary-value/"><meta property="og:title" content="境界値分析の練習問題｜「3,000円以上」のクーポン、どの金額を試す？"><meta property="og:description" content="試す金額を3つ選ぶと、不具合を見つけられたかがその場でわかります。同値分割・境界値分析の無料演習。"><meta property="og:type" content="article"><meta property="og:url" content="https://takayuki-suda.github.io/worklab/boundary-value/"><meta property="og:image" content="https://takayuki-suda.github.io/worklab/img/og-boundary-value.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/worklab/mark.svg"><style>
+*{box-sizing:border-box}body{background:#f4f6fb;color:#142947;font:16px/1.75 system-ui,sans-serif;margin:0}main{width:min(94%,860px);margin:auto}nav,footer{display:flex;justify-content:space-between;padding:22px 0;flex-wrap:wrap;gap:8px}a{color:#2441b9;text-underline-offset:4px}h1{font-size:clamp(27px,5vw,42px);letter-spacing:-.03em;line-height:1.35;margin:10px 0}h2{font-size:21px;margin-top:0;line-height:1.45}small{color:#405379;font-weight:700}section,details{background:white;padding:clamp(14px,3vw,26px);border:1px solid #d9dfeb;border-radius:18px;margin:16px 0}summary{cursor:pointer;font-weight:700;color:#263fc2}.spec{background:#142947;color:white;border-radius:12px;padding:14px 18px;font-weight:700}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:14px 0}.choices label{display:flex;gap:8px;align-items:center;justify-content:center;padding:11px;border:1px solid #a0adc6;border-radius:10px;background:white;cursor:pointer;font-weight:700;font-variant-numeric:tabular-nums}.choices label:has(:checked){background:#e7eeff;border-color:#263fc2}.choices input{width:18px;height:18px;accent-color:#263fc2}button,.btn{cursor:pointer;font:inherit;border-radius:9px;padding:10px 16px;display:inline-block;background:#263fc2;border:1px solid #263fc2;color:white;text-decoration:none;font-weight:bold}button:disabled{opacity:.45;cursor:default}button.sub{background:white;color:#163965;border-color:#a0adc6;font-weight:normal}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}th,td{padding:8px 7px;text-align:left;border-bottom:1px solid #e0e5ef}th{background:#eff3ff}td.n,th.n{text-align:right}tr.ng{background:#fff0e6}.ok{color:#006443;font-weight:bold}.bad{color:#b23a0e;font-weight:bold}#result:not(:empty){margin-top:14px}#verdict{border-left:5px solid #263fc2;padding:10px 14px;background:#f1f3ff;font-weight:700}#verdict.found{border-color:#0a7a55;background:#e7f8f0}#verdict.miss{border-color:#cc5534;background:#fff2ea}code{background:#eef2f7;padding:1px 6px;border-radius:5px}ol li,ul li{margin-bottom:6px}.cta{padding:1rem 1.2rem;margin:1rem 0;border-left:4px solid #314bec;background:#f1f3ff;border-radius:0 12px 12px 0}.cta p{margin:.4rem 0}.mq details{margin:12px 0 0}h3{font-size:18px}@media(max-width:570px){table{white-space:normal;font-size:14px}th,td{padding:7px 5px}}
 </style></head><body><main><nav><a href="../">← 仕事の小実験室</a><a href="#cases">テストケース表へ</a></nav>
 <small>須田貴之　／　ソフトウェアテスト・テスト設計</small>
 <h1>「3,000円以上」のクーポン。<br>試せるのが3回だけなら、どの金額？</h1>
 <p>5,000円で試してクーポンが使えたら、安心してしまいがちです。でも、プログラムが「3,000円<b>以上</b>」ではなく「3,000円を<b>超える</b>」と判定していても、5,000円では違いが出ません。試す金額を3つ選んで、架空のプログラムを動かしてみてください。</p>
 
-<section id="try"><small>1問・登録不要</small><h2>1. 試す金額を3つ選ぶ</h2>
+<section id="try"><small>全3問・登録不要</small><h2>1. 試す金額を3つ選ぶ</h2>
 <p class="spec">仕様：カートの合計金額が 3,000円以上 のとき、300円引きクーポンが使える。</p>
 <p>ほかの条件（有効期限・対象商品など）はすべて満たしているものとします。</p>
 <form id="quiz"><div class="choices" id="choices"></div>
@@ -46,6 +46,33 @@
 <li><b>補足：</b>2,999円は使えない（期待どおり）、3,001円は使える（期待どおり）。</li></ol>
 <p>補足に<b>境目の両側の結果</b>を書いておくと、直す人が「3,000ちょうどの判定だけがおかしい」とすぐに絞りこめます。原因（<code>&gt;</code> と <code>&gt;=</code> の取り違えなど）は推測にとどめ、決めつけないのがコツです。</p></section>
 
+<section id="more"><small>もう2問・登録不要</small><h2>4. 境目は「以上・未満」だけではない</h2>
+<p>同じように3つ選んで試してください。どちらの架空のプログラムにも、不具合が1つずつ入っています。</p>
+<div class="mq" data-q="round"><h3 style="margin:18px 0 6px">問2　端数の境目</h3>
+<p class="spec">仕様：合計金額の10％を割り引く（1円未満は切り捨て）。ただし割引は最大1,000円。</p>
+<p>試した合計金額に対して、支払額が正しいかを確かめます。</p>
+<div class="choices"></div><button class="run" disabled>この3つでテストする</button> <button class="sub reset" type="button">選び直す</button><p class="cnt" role="status">あと3つ選んでください。</p><div class="res" aria-live="polite"></div>
+<details><summary>答えと解説</summary><p>このプログラムは、割引額を<b>四捨五入</b>しています（仕様は切り捨て）。割引額に0.5円以上の端数が出る金額、たとえば<b>3,005円</b>（300.5円）や<b>9,999円</b>（999.9円）で見つかります。3,000円・5,000円・10,000円のように端数が出ない金額では、何回試しても見つかりません。</p><p>上限の1,000円は、割引が1,000円ちょうどになる<b>10,000円</b>とその前後が境目です。9,999円は「上限の直前」と「端数」の両方を一度に試せる、効率のよい値です。</p></details></div>
+<div class="mq" data-q="date"><h3 style="margin:24px 0 6px">問3　期限の境目</h3>
+<p class="spec">仕様：このクーポンは 2027年1月31日まで 使える。</p>
+<p>試す日時で、クーポンが使えるかを確かめます。</p>
+<div class="choices"></div><button class="run" disabled>この3つでテストする</button> <button class="sub reset" type="button">選び直す</button><p class="cnt" role="status">あと3つ選んでください。</p><div class="res" aria-live="polite"></div>
+<details><summary>答えと解説</summary><p>このプログラムは、期限を「1月31日23:59」と登録して、それ<b>より前</b>なら使えると判定しています。そのため、<b>1月31日23:59</b>の1分間だけ使えません。日付だけを見て「1月31日」「2月1日」を試すと、昼に試すかぎり見つかりません。</p><p>「〜まで」は、その日の<b>最後の瞬間</b>まで含むのがふつうです。日付の境目は「23:59と0:00」の両側で試し、秒まで扱うシステムなら「23:59:59」も候補にします。どの時刻の基準（日本時間かどうか）で判定するかも、仕様に書いていなければ質問します。</p></details></div>
+</section>
+
+<section id="where"><small>チェックリスト</small><h2>5. 境目が隠れている場所</h2>
+<div class="scroll"><table><thead><tr><th>場所</th><th>仕様の例</th><th>試す値の例</th></tr></thead><tbody>
+<tr><td>以上・超える</td><td>3,000円以上で割引</td><td>2,999／3,000（／3,001）</td></tr>
+<tr><td>以下・未満</td><td>65歳未満が対象</td><td>64／65（／63）</td></tr>
+<tr><td>端数</td><td>10％引き、1円未満切り捨て</td><td>0.5円の端数が出る金額（3,005円）</td></tr>
+<tr><td>上限・下限</td><td>割引は最大1,000円</td><td>割引がちょうど上限になる金額とその両隣</td></tr>
+<tr><td>日付・時刻</td><td>1月31日まで</td><td>1/31 23:59／2/1 0:00、月末・うるう年の2/29</td></tr>
+<tr><td>文字数</td><td>名前は20文字まで</td><td>20文字／21文字、全角と半角</td></tr>
+<tr><td>件数</td><td>1ページに20件表示</td><td>20件／21件（2ページ目ができるか）、0件</td></tr>
+<tr><td>組み合わせ</td><td>会員なら2,000円以上で割引</td><td>ほかの条件をそろえ、1つだけ境目にする</td></tr>
+</tbody></table></div>
+<p>自分の仕様の「以上・未満」から試す値を一覧にしたいときは、<a href="/worklab/boundary-generator/">境界値テストケース作成ツール</a>が使えます。</p></section>
+
 <aside class="cta" aria-label="動画講座"><b>割引の上限・端数の切り捨て・有効期限の境目まで、動画で練習するなら</b>
 <p><a id="udemy" href="https://www.udemy.com/course/software-testing-coupon-boundary-values/?referralCode=5C1AEBABCEADFBF0F9E6&amp;couponCode=TESTCASE-FREE100" target="_blank" rel="noopener">ソフトウェアテスト入門｜境界値分析・同値分割でテストケースを作る（Udemy・約34分）→</a></p>
 <p id="couponNote" style="font-size:.9em;color:#4a5b6b">このリンクから先着100名まで無料で受講できます（2027年1月20日まで）。</p>
@@ -74,6 +101,26 @@ const cases=[['T1','使えないグループの代表',1000,'使えない'],['T2
 $('caseRows').innerHTML=cases.map(c=>'<tr><td>'+c[0]+'</td><td>'+c[1]+'</td><td class="n">'+(typeof c[2]==='number'?yen(c[2]):c[2])+'</td><td>'+c[3]+'</td><td></td></tr>').join('');
 const csv=[['ID','観点','合計金額','期待結果','実際の結果','判定'],...cases.map(c=>[c[0],c[1],String(c[2]),c[3],'',''])].map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n');
 $('csv').href='data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+csv);
+
+// 問2・問3（共通のしくみ）
+const Q={
+ round:{items:[3000,3005,5000,9994,9999,10000,10001,20000],label:yen,
+  exp:t=>t-Math.min(Math.floor(t/10),1000),act:t=>t-Math.min(Math.round(t/10),1000),word:v=>yen(v),
+  head:['合計金額','期待する支払額','実際の支払額'],
+  hit:'不具合を見つけました。割引額を切り捨てではなく四捨五入しています。',
+  miss:'3つとも期待どおりでした。割引額に1円未満の端数が出る金額を試しましたか？'},
+ date:{items:[[1,30,23,59],[1,31,0,0],[1,31,23,58],[1,31,23,59],[2,1,0,0],[2,1,0,1]],label:a=>a[0]+'月'+a[1]+'日 '+a[2]+':'+String(a[3]).padStart(2,'0'),
+  exp:a=>(a[0]===1),act:a=>(a[0]===1&&!(a[1]===31&&a[2]===23&&a[3]===59)),word:b=>b?'使える':'使えない',
+  head:['日時（2027年）','期待結果','実際の結果'],
+  hit:'不具合を見つけました。1月31日23:59の1分間だけ使えません。期限を「23:59より前」と判定しています。',
+  miss:'3つとも期待どおりでした。「1月31日まで」の最後の1分を試しましたか？'}};
+document.querySelectorAll('.mq').forEach(box=>{const q=Q[box.dataset.q],ch=box.querySelector('.choices');
+ ch.innerHTML=q.items.map((v,i)=>'<label><input type="checkbox" value="'+i+'">'+q.label(v)+'</label>').join('');
+ const bs=[...ch.querySelectorAll('input')],run=box.querySelector('.run'),cnt=box.querySelector('.cnt'),res=box.querySelector('.res');
+ const up=()=>{const n=bs.filter(b=>b.checked).length;bs.forEach(b=>b.disabled=!b.checked&&n>=3);run.disabled=n!==3;cnt.textContent=n<3?'あと'+(3-n)+'つ選んでください。':'3つ選びました。テストしてみましょう。';res.innerHTML=''};
+ ch.onchange=up;box.querySelector('.reset').onclick=()=>{bs.forEach(b=>b.checked=false);up()};
+ run.onclick=()=>{let found=false;const rows=bs.filter(b=>b.checked).map(b=>q.items[+b.value]).map(v=>{const e=q.exp(v),a=q.act(v),ng=e!==a;if(ng)found=true;return '<tr'+(ng?' class="ng"':'')+'><td>'+q.label(v)+'</td><td>'+q.word(e)+'</td><td>'+q.word(a)+'</td><td class="'+(ng?'bad':'ok')+'">'+(ng?'不一致':'一致')+'</td></tr>'}).join('');
+  res.innerHTML='<div class="scroll"><table><thead><tr><th>'+q.head.join('</th><th>')+'</th><th>判定</th></tr></thead><tbody>'+rows+'</tbody></table></div><p id="v_'+box.dataset.q+'" class="'+(found?'found':'miss')+'" style="border-left:5px solid;padding:10px 14px;font-weight:700;background:'+(found?'#e7f8f0':'#fff2ea')+';border-color:'+(found?'#0a7a55':'#cc5534')+'">'+(found?q.hit:q.miss)+'</p>'}});
 // 無料クーポンは2027年1月20日まで。過ぎたらクーポンなしの紹介リンクにする
 if(new Date()>=new Date('2027-01-20T00:00:00+09:00')){const a=$('udemy');a.href=a.href.replace(/&couponCode=[A-Z0-9-]+/,'');$('couponNote').remove()}
 </script></body></html>
