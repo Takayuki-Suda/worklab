@@ -1,0 +1,81 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>境界値テストケース作成ツール｜「以上・未満」から2値・3値を自動で出してCSV保存｜仕事の小実験室</title><meta name="description" content="「3,000円以上」「18歳以上65歳未満」のような条件を入れると、境界値分析のテストケース（2値・3値）と期待結果を作ります。Excelで開けるCSV保存・コピーつき。登録不要、入力はページの外に送りません。"><link rel="canonical" href="https://takayuki-suda.github.io/worklab/boundary-generator/"><meta property="og:title" content="境界値テストケース作成ツール｜「以上・未満」から2値・3値を自動で"><meta property="og:description" content="条件を入れると、境界値分析のテストケースと期待結果を作ります。Excel用のCSV保存つき。"><meta property="og:type" content="website"><meta property="og:url" content="https://takayuki-suda.github.io/worklab/boundary-generator/"><meta property="og:image" content="https://takayuki-suda.github.io/worklab/img/og-boundary-generator.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/worklab/mark.svg"><style>
+*{box-sizing:border-box}body{background:#f4f6fb;color:#142947;font:16px/1.75 system-ui,sans-serif;margin:0}main{width:min(94%,860px);margin:auto}nav.top,footer{display:flex;justify-content:space-between;padding:22px 0;flex-wrap:wrap;gap:8px}a{color:#2441b9;text-underline-offset:4px}h1{font-size:clamp(26px,4.8vw,40px);letter-spacing:-.03em;line-height:1.35;margin:10px 0}h2{font-size:21px;margin-top:0;line-height:1.45}small{color:#405379;font-weight:700}section,details{background:white;padding:clamp(14px,3vw,26px);border:1px solid #d9dfeb;border-radius:18px;margin:16px 0}summary{cursor:pointer;font-weight:700;color:#263fc2}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}label{display:block;font-weight:700;font-size:15px}input,select{font:inherit;width:100%;margin-top:4px;padding:9px;border:1px solid #a0adc6;border-radius:9px;background:white;color:inherit}.pair{display:flex;gap:8px}.pair input{flex:1 1 60%}.pair select{flex:1 1 40%}.radios{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}.radios label{display:flex;align-items:center;gap:6px;font-weight:700;padding:8px 14px;border:1px solid #a0adc6;border-radius:9px;cursor:pointer;background:white}.radios label:has(:checked){background:#e7eeff;border-color:#263fc2}.radios input{width:auto;margin:0;accent-color:#263fc2}button{cursor:pointer;font:inherit;border-radius:9px;padding:9px 15px;background:white;color:#163965;border:1px solid #a0adc6}button.main{background:#263fc2;border-color:#263fc2;color:white;font-weight:bold}.bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}th,td{padding:8px 7px;text-align:left;border-bottom:1px solid #e0e5ef}th{background:#eff3ff;white-space:nowrap}td.n{text-align:right;white-space:nowrap}.in{color:#006443;font-weight:bold}.out{color:#b23a0e;font-weight:bold}#msg{font-weight:700}#msg.err{color:#b23a0e}code{background:#eef2f7;padding:1px 6px;border-radius:5px}.cta{padding:1rem 1.2rem;margin:1rem 0;border-left:4px solid #314bec;background:#f1f3ff;border-radius:0 12px 12px 0}.cta p{margin:.4rem 0}@media(max-width:570px){table{font-size:14px}th,td{padding:7px 4px}}
+</style></head><body><main><nav class="top"><a href="../">← 仕事の小実験室</a><a href="../boundary-value/">練習問題を1問ためす</a></nav>
+<small>須田貴之　／　ソフトウェアテスト・無料ツール</small>
+<h1>「以上・以下・未満・超える」から、<br>境界値のテストケースを作る</h1>
+<p>仕様の条件を入れると、境界値分析で試す値と期待結果を一覧にします。Excelで開けるCSVに保存できます。入力した値は、このページの外には送りません。</p>
+
+<section><form id="f" novalidate>
+<p class="bar"><b>例：</b><button type="button" data-ex="3000,ge,,none,1,使える,使えない">3,000円以上で割引</button><button type="button" data-ex="18,ge,65,lt,1,対象,対象外">18歳以上65歳未満</button><button type="button" data-ex="1,ge,99,le,1,受付,エラー">1〜99個まで注文できる</button><button type="button" data-ex="0,gt,10,le,0.1,受付,エラー">0kgを超え10kg以下（0.1kg刻み）</button></p>
+<div class="grid">
+<label>下の条件<span class="pair"><input id="lo" inputmode="decimal" value="3000" aria-label="下の条件の値"><select id="loM" aria-label="下の条件の種類"><option value="ge">以上</option><option value="gt">を超える</option><option value="none">なし</option></select></span></label>
+<label>上の条件<span class="pair"><input id="hi" inputmode="decimal" value="" aria-label="上の条件の値"><select id="hiM" aria-label="上の条件の種類"><option value="le">以下</option><option value="lt">未満</option><option value="none" selected>なし</option></select></span></label>
+<label>値の刻み<input id="step" inputmode="decimal" value="1"><small style="font-weight:500">1円単位なら1、0.1kg単位なら0.1</small></label>
+<label>範囲内のときの結果<input id="okL" value="使える"></label>
+<label>範囲外のときの結果<input id="ngL" value="使えない"></label>
+<div><b style="font-size:15px">選び方</b><div class="radios"><label><input type="radio" name="way" value="2" >2値</label><label><input type="radio" name="way" value="3" checked>3値</label></div></div>
+</div>
+<p class="bar"><button class="main">テストケースを作る</button></p>
+<p id="msg" role="status"></p></form>
+<div id="out" hidden><div class="scroll"><table><thead><tr><th>No.</th><th>入力値</th><th>期待結果</th><th>どこを試すか</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="bar"><button id="csv" class="main">CSVで保存（Excel用）</button><button id="copy">コピー（Excelに貼り付け）</button><span id="note" role="status"></span></p></div></section>
+
+<section><h2>2値と3値のちがい</h2>
+<p>このツールでは、範囲内の<b>端の値</b>（「3,000円以上」なら3,000円、「0kgを超える」なら0.1kg）を境界値とします。</p>
+<ul><li><b>2値</b>：境界値と、その外側の隣（2,999円・3,000円）。「以上」と「超える」の取り違えに気づけます。</li>
+<li><b>3値</b>：境界値と、その両隣（2,999円・3,000円・3,001円）。<code>== 3000</code> のように「ちょうどのときだけ」動くまちがいにも気づけます。</li></ul>
+<p>JSTQB Foundation Level のシラバス（4.0版）にも、この2つの選び方が出てきます。</p></section>
+
+<details><summary>このツールで扱わないこと</summary><p>空欄、文字、全角数字、マイナス記号、桁数の上限などは、仕様に書いてあるかを確かめてから、別のテストケースとして足してください。仕様に書いていないことは、合否をつけずに質問として残すのがおすすめです。このツールは、あなたのアプリを動かしてテストするものではありません。</p></details>
+
+<aside class="cta" aria-label="動画講座"><b>割引の上限・端数の切り捨て・有効期限の境目まで、動画で練習するなら</b>
+<p><a id="udemy" href="https://www.udemy.com/course/software-testing-coupon-boundary-values/?referralCode=5C1AEBABCEADFBF0F9E6&amp;couponCode=TESTCASE-FREE100" target="_blank" rel="noopener">ソフトウェアテスト入門｜境界値分析・同値分割でテストケースを作る（Udemy・約34分）→</a></p>
+<p id="couponNote" style="font-size:.9em;color:#4a5b6b">このリンクから先着100名まで無料で受講できます（2027年1月20日まで）。</p>
+<p style="font-size:.85em;color:#4a5b6b">講師は、このサイトの運営者（須田貴之）です。台本と図の制作には生成AIを使い、ナレーションは合成音声です。</p></aside>
+<p><a href="/worklab/boundary-value/">練習問題：「3,000円以上」のクーポン、どの金額を試す？ →</a><br><a href="/worklab/qa-design/">予約フォームのテスト設計12例と、自動化の工数試算 →</a><br><a href="/worklab/en/boundary-test-generator/" lang="en" hreflang="en">English version →</a></p>
+<footer>© 須田貴之　生成AIの支援を受けて作成　<a href="../about/">運営者情報</a></footer></main>
+<script>
+const $=id=>document.getElementById(id);
+// 小数の誤差を避けるため、刻みの桁数ぶん整数にしてから計算する
+function decimals(s){const m=String(s).match(/\.(\d+)$/);return m?m[1].length:0}
+function parseNum(s){s=String(s).trim().replace(/[,，]/g,'').replace(/[０-９．－]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace('ー','-');return /^-?\d+(\.\d+)?$/.test(s)?s:null}
+function build(){
+  const loM=$('loM').value,hiM=$('hiM').value,way=+document.querySelector('input[name=way]:checked').value;
+  const stepS=parseNum($('step').value),loS=parseNum($('lo').value),hiS=parseNum($('hi').value);
+  if(loM==='none'&&hiM==='none')throw Error('下か上の条件を、少なくとも1つ入れてください。');
+  if(!stepS||+stepS<=0)throw Error('値の刻みは、0より大きい数で入れてください。');
+  if(loM!=='none'&&loS===null)throw Error('下の条件の値を、数字で入れてください。');
+  if(hiM!=='none'&&hiS===null)throw Error('上の条件の値を、数字で入れてください。');
+  const d=Math.max(decimals(stepS),loS?decimals(loS):0,hiS?decimals(hiS):0);
+  if(d>4)throw Error('小数は4けたまでにしてください。');
+  const k=10**d,toI=s=>Math.round(+s*k),step=toI(stepS);
+  const lo=loS!==null?toI(loS):null,hi=hiS!==null?toI(hiS):null;
+  if(loM!=='none'&&(lo%step)!==0||hiM!=='none'&&(hi%step)!==0)throw Error('条件の値が刻みの倍数になっていません（例：刻み0.1なら 10.0 や 10.5）。');
+  if(Math.abs(lo??0)>1e12||Math.abs(hi??0)>1e12)throw Error('値が大きすぎます。');
+  const inRange=x=>(loM==='none'||(loM==='ge'?x>=lo:x>lo))&&(hiM==='none'||(hiM==='le'?x<=hi:x<hi));
+  const ends=[];
+  if(loM!=='none'){const e=loM==='ge'?lo:lo+step;ends.push([e,'下',-1])}
+  if(hiM!=='none'){const e=hiM==='le'?hi:hi-step;ends.push([e,'上',1])}
+  if(ends.length===2&&ends[0][0]>ends[1][0])throw Error('範囲に入る値がありません。条件を見直してください。');
+  const map=new Map(),add=(x,t)=>map.set(x,[...(map.get(x)||[]),t]);
+  for(const [e,name,dir] of ends){
+    add(e,name+'の境界値（範囲内の端）');
+    add(e+dir*step,name+'の境界値の外側の隣');
+    if(way===3)add(e-dir*step,name+'の境界値の内側の隣');
+  }
+  const fmt=x=>(x/k).toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const raw=x=>(x/k).toFixed(d);
+  const ok=$('okL').value.trim()||'範囲内',ng=$('ngL').value.trim()||'範囲外';
+  return [...map.keys()].sort((a,b)=>a-b).map((x,i)=>({no:i+1,show:fmt(x),raw:raw(x),exp:inRange(x)?ok:ng,in:inRange(x),why:map.get(x).join('／')}));
+}
+function cond(){const a=[];if($('loM').value!=='none')a.push($('lo').value+($('loM').value==='ge'?' 以上':' を超える'));if($('hiM').value!=='none')a.push($('hi').value+($('hiM').value==='le'?' 以下':' 未満'));return a.join('、')}
+let rows=[];
+function run(){$('note').textContent='';try{rows=build();$('rows').innerHTML=rows.map(r=>'<tr><td>'+r.no+'</td><td class="n">'+r.show+'</td><td class="'+(r.in?'in':'out')+'">'+r.exp+'</td><td>'+r.why+'</td></tr>').join('');$('msg').className='';$('msg').textContent='条件「'+cond()+'」で、'+rows.length+'件のテストケースを作りました。';$('out').hidden=false}catch(e){rows=[];$('out').hidden=true;$('msg').className='err';$('msg').textContent=e.message}}
+function table(){return [['No.','入力値','期待結果','どこを試すか','実際の結果','判定'],...rows.map(r=>[r.no,r.raw,r.exp,r.why,'',''])]}
+$('f').onsubmit=e=>{e.preventDefault();run()};
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const [lo,loM,hi,hiM,st,ok,ng]=b.dataset.ex.split(',');$('lo').value=lo;$('loM').value=loM;$('hi').value=hi;$('hiM').value=hiM;$('step').value=st;$('okL').value=ok;$('ngL').value=ng;run()});
+$('csv').onclick=()=>{const t=table().map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+t],{type:'text/csv;charset=utf-8'}));a.download='境界値テストケース.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(table().map(r=>r.join('\t')).join('\n'));$('note').textContent='コピーしました。ExcelのA1に貼り付けてください。'}catch{$('note').textContent='コピーできませんでした。CSVで保存してください。'}};
+run();
+if(new Date()>=new Date('2027-01-20T00:00:00+09:00')){const a=$('udemy');a.href=a.href.replace(/&couponCode=[A-Z0-9-]+/,'');$('couponNote').remove()}
+</script></body></html>
